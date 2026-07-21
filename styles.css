@@ -1021,3 +1021,26 @@ body.detail-search #trackingRows tr:hover{background:#f3f8ff!important;}
     grid-template-columns:160px repeat(5,1fr)!important;
   }
 }
+
+
+/* v0.6.29 iOS App mode / PWA */
+body.modal-open{overflow:hidden;}
+.app-mode-modal[hidden]{display:none!important;}
+.app-mode-modal{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;}
+.app-mode-backdrop{position:absolute;inset:0;background:rgba(3,20,39,.72);backdrop-filter:blur(5px);}
+.app-mode-dialog{position:relative;width:min(440px,calc(100vw - 32px));background:#fff;border-radius:22px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.35);color:#09213d;}
+.app-mode-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:30px;color:#607189;cursor:pointer;}
+.app-mode-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#e8f2ff;color:#1670db;font-size:30px;margin-bottom:14px;}
+.app-mode-dialog h2{margin:0 0 10px;font-size:24px;}
+.app-mode-dialog p{margin:0 0 14px;line-height:1.65;color:#4f6279;}
+.app-mode-dialog ol{margin:0 0 16px;padding-left:24px;line-height:1.9;font-weight:700;}
+.app-mode-benefits{padding:12px 14px;border-radius:12px;background:#edf8f1;color:#16753d;font-size:14px;margin-bottom:18px;}
+.app-mode-confirm{width:100%;border:0;border-radius:12px;padding:13px 16px;background:#1473e6;color:white;font-size:17px;font-weight:800;cursor:pointer;}
+@media (max-width:767px){
+  .topbar{padding-top:max(12px,env(safe-area-inset-top));}
+  .app-mode-dialog{padding:24px 20px;}
+  .app-mode-dialog h2{font-size:22px;}
+}
+@media (display-mode:standalone){
+  body{padding-bottom:env(safe-area-inset-bottom);}
+}

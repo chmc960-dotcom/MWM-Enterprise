@@ -2,9 +2,14 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071f3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MWM" />
   <title>MWM - Microbiology Workflow Monitor</title>
   <link rel="icon" type="image/svg+xml" href="MWM_icon.svg" />
+  <link rel="apple-touch-icon" href="MWM_icon_192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
 
@@ -23,7 +28,7 @@ LIS 已簽收 = 已開始處理(MSS + WASP) + 待上機。
       </div>
       <div>
         <div class="brand-line"><strong>MWM</strong><span>Microbiology Workflow Monitor</span></div>
-        <div class="brand-sub">Workflow Monitoring Platform · v0.6.28 Layout Sync</div>
+        <div class="brand-sub">Workflow Monitoring Platform · v0.6.29 App Mode</div>
       </div>
     </div>
 
@@ -240,6 +245,24 @@ LIS 已簽收 = 已開始處理(MSS + WASP) + 待上機。
       </div>
     </section>
   </main>
+
+
+  <div id="appModeModal" class="app-mode-modal" hidden aria-hidden="true">
+    <div class="app-mode-backdrop" data-close-app-modal></div>
+    <section class="app-mode-dialog" role="dialog" aria-modal="true" aria-labelledby="appModeTitle">
+      <button class="app-mode-close" type="button" aria-label="關閉" data-close-app-modal>×</button>
+      <div class="app-mode-icon">▣</div>
+      <h2 id="appModeTitle">使用 MWM App 模式</h2>
+      <p>在 iPhone／iPad 上，請將 MWM 加入主畫面，即可隱藏 Safari 網址列並以 App 方式開啟。</p>
+      <ol>
+        <li>點 Safari 的「分享」按鈕。</li>
+        <li>選擇「加入主畫面」。</li>
+        <li>點「加入」，再從主畫面的 MWM 圖示開啟。</li>
+      </ol>
+      <div class="app-mode-benefits">全螢幕顯示 · 快速啟動 · 可離線開啟 Demo</div>
+      <button id="appModeConfirm" class="app-mode-confirm" type="button">我知道了</button>
+    </section>
+  </div>
 
   <script src="app.js"></script>
 </body>

@@ -387,19 +387,59 @@ function attachWlTabs(){
 
 cmdBtn.addEventListener('click', () => switchView('command'));
 detailBtn.addEventListener('click', () => openDetailSection('overview'));
-fullBtn.addEventListener('click', async () => {
-  if (!document.fullscreenElement) {
-    await document.documentElement.requestFullscreen();
-    fullBtn.textContent = '⛶ 離開全螢幕';
+const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandaloneMode = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const appModeModal = document.getElementById('appModeModal');
+
+function openAppModeModal(){
+  if (!appModeModal) return;
+  appModeModal.hidden = false;
+  appModeModal.setAttribute('aria-hidden','false');
+  document.body.classList.add('modal-open');
+}
+function closeAppModeModal(){
+  if (!appModeModal) return;
+  appModeModal.hidden = true;
+  appModeModal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('modal-open');
+}
+function configureDisplayButton(){
+  if (!fullBtn) return;
+  if (isIOSDevice) {
+    fullBtn.textContent = isStandaloneMode() ? '✓ App 模式' : '▣ App 模式';
+    fullBtn.setAttribute('aria-label','App 模式');
   } else {
-    await document.exitFullscreen();
-    fullBtn.textContent = '⛶ 全螢幕';
+    fullBtn.textContent = document.fullscreenElement ? '⛶ 離開全螢幕' : '⛶ 全螢幕';
   }
+}
+
+fullBtn.addEventListener('click', async () => {
+  if (isIOSDevice) {
+    if (isStandaloneMode()) {
+      openAppModeModal();
+      const title = document.getElementById('appModeTitle');
+      if (title) title.textContent = '目前已使用 App 模式';
+      const dialogText = appModeModal?.querySelector('p');
+      if (dialogText) dialogText.textContent = 'MWM 已從主畫面開啟，目前正使用最佳顯示模式。';
+    } else {
+      openAppModeModal();
+    }
+    return;
+  }
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch (err) {
+    console.warn('Fullscreen unavailable:', err);
+  }
+  configureDisplayButton();
 });
 
-document.addEventListener('fullscreenchange', () => {
-  if (!document.fullscreenElement) fullBtn.textContent = '⛶ 全螢幕';
-});
+document.addEventListener('fullscreenchange', configureDisplayButton);
+document.querySelectorAll('[data-close-app-modal]').forEach(el => el.addEventListener('click', closeAppModeModal));
+document.getElementById('appModeConfirm')?.addEventListener('click', closeAppModeModal);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAppModeModal(); });
+configureDisplayButton();
 
 document.body.classList.add('command-mode');
 
@@ -553,3 +593,9 @@ document.addEventListener('keydown', (event) => {
     runAction(target, event);
   }, {passive:false});
 })();
+
+
+// PWA service worker: works on HTTPS/GitHub Pages and localhost.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Service worker registration failed:', err)));
+}

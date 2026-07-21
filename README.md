@@ -1,8 +1,7 @@
-# MWM v0.6.28 Layout Sync
+# MWM v0.6.29 App Mode
 
-- 以 v0.6.23 MobileFixed 為基底。
-- 修正圖示版全螢幕/非全螢幕尺寸一致。
-- Workflow Alerts 寬度與主流程列對齊。
-- 詳細版加入 MSS 手工流程與 WASP 自動流程入口。
-- 詳細版總覽 KPI 可點擊切換。
-- 手機版 MWM_standalone.html 同步更新。
+- Desktop / Android: the third button uses the Fullscreen API.
+- iPhone / iPad: the third button becomes **App 模式** and shows Add to Home Screen instructions.
+- When launched from the iOS home screen, the button shows **✓ App 模式**.
+- GitHub Pages entry: `index.html`.
+- Offline local preview: `MWM_standalone.html` (PWA installation requires HTTPS, such as GitHub Pages).

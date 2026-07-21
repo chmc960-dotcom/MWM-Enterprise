@@ -1,11 +1,36 @@
 {
   "name": "MWM Microbiology Workflow Monitor",
   "short_name": "MWM",
-  "start_url": "./MWM.html",
+  "description": "Microbiology Workflow Monitoring Platform",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
   "background_color": "#eef4fa",
   "theme_color": "#071f3b",
   "icons": [
-    {"src":"MWM_icon.svg","sizes":"any","type":"image/svg+xml"}
+    {
+      "src": "MWM_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "MWM_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "MWM_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
