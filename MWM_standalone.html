@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MWM - Microbiology Workflow Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="MWM_icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+:root{--navy:#071f3b;--navy2:#0c2f57;--bg:#eef4fa;--card:#fff;--line:#d6e0ec;--text:#071326;--muted:#607088;--blue:#1266d8;--green:#16803a;--purple:#6e3cc3;--orange:#e87300;--cyan:#078693;--red:#ff4040;--amber:#f5a400;--shadow:0 10px 28px rgba(14,43,70,.08)}*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:"Segoe UI","Microsoft JhengHei",Arial,sans-serif;background:var(--bg);color:var(--text)}.topbar{height:82px;background:linear-gradient(90deg,var(--navy),#061a31);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 28px;box-shadow:0 2px 12px rgba(0,0,0,.22);gap:18px}.brand-wrap{display:flex;align-items:center;gap:13px;min-width:0}.brand-mark{width:42px;height:42px;color:#fff}.brand-mark svg{width:100%;height:100%}.brand-line{display:flex;align-items:baseline;gap:13px;white-space:nowrap}.brand-line strong{font-size:31px;letter-spacing:.5px}.brand-line span{font-size:22px;font-weight:800}.brand-sub{font-size:13px;color:#bcd0e8;margin-top:2px}.mode-switch{display:flex;gap:10px}.mode-switch button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:12px 18px;font-size:18px;font-weight:800;cursor:pointer}.mode-switch button.active{background:#1266d8;border-color:#5aa0ff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.meta{text-align:right;font-size:18px;line-height:1.45}.online-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#20c66b;margin-right:8px}.gear{font-size:21px}.view{display:none}.active-view{display:block}.command-shell{padding:22px 24px 30px;min-height:calc(100vh - 82px)}.status-ribbon{max-width:1660px;margin:0 auto 22px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px}.health-card,.ribbon-item{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-height:88px}.health-card{display:flex;align-items:center;gap:18px;padding:12px 22px}.health-ring{width:68px;height:68px;border-radius:50%;background:conic-gradient(#16a34a 0 92%,#e5edf6 92% 100%);display:flex;align-items:center;justify-content:center;flex:0 0 auto}.health-ring span{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#16803a}.health-card h2{margin:0 0 4px;font-size:21px}.health-card p{margin:0;color:#607088}.ribbon-item{display:flex;flex-direction:column;justify-content:center;padding:16px 20px}.ribbon-item span{font-size:15px;color:#607088}.ribbon-item b{font-size:25px;margin-top:5px}.ribbon-item.ok b{color:#16803a}.ribbon-item.warn b{color:#d99000}.ribbon-item.alert b{color:#e82c2c}.workflow-row{display:grid;grid-template-columns:240px 28px 520px 28px 240px 28px 240px 28px 240px;gap:10px;align-items:center}.workflow-row.centered{width:100%;max-width:1510px;margin:0 auto}.flow-card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:13px;text-align:center;box-shadow:var(--shadow);overflow:hidden}.flow-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.35));pointer-events:none}.flow-card>*{position:relative;z-index:1}.flow-card{cursor:pointer}.flow-card:hover,.split-card:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(14,43,70,.12)}.status-dot{position:absolute;right:14px;top:14px;width:14px;height:14px;border-radius:50%;z-index:3}.status-dot.ok{background:#22a86b}.status-dot.warn{background:#e7a400}.lis{border-color:#2f74e8;background:#f4f8ff}.mss{border-color:#65b45f;background:#f5fff3}.wasp{border-color:#8a5be8;background:#fbf6ff}.culture{border-color:#ff8b18;background:#fff7ec}.review{border-color:#18a6b4;background:#eefdff}.done{border-color:#64b65e;background:#f3fff1}.card-tall{height:460px;padding:31px 16px;display:flex;flex-direction:column;align-items:center}.svg-icon{width:128px;height:128px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center}.svg-icon svg{width:100%;height:100%;display:block}.icon-blue{color:var(--blue)}.icon-green{color:var(--green)}.icon-purple{color:var(--purple)}.icon-orange{color:var(--orange)}.icon-cyan{color:var(--cyan)}.icon-done{color:var(--green)}.flow-card h2{margin:0 0 22px;font-size:25px;font-weight:900}.lis h2{color:var(--blue)}.mss h2{color:var(--green)}.wasp h2{color:var(--purple)}.culture h2{color:var(--orange)}.review h2{color:var(--cyan)}.done h2{color:var(--green)}.big-number{font-size:54px;line-height:1;font-weight:900;letter-spacing:.4px}.lis .big-number{color:#071326}.mss .big-number{color:var(--green)}.wasp .big-number{color:var(--purple)}.culture .big-number{color:var(--orange)}.review .big-number{color:var(--cyan)}.done .big-number{color:var(--green)}.unit{font-size:23px;margin-top:9px;display:block}.arrow{display:flex;align-items:center;justify-content:center;font-size:42px;color:#08213e;font-weight:900}.split-card{height:460px;display:grid;grid-template-rows:365px 95px;border:1.5px solid #a790e9;border-radius:13px;overflow:hidden;background:#fff;box-shadow:var(--shadow);cursor:pointer}.split-top{display:grid;grid-template-columns:1fr 1fr}.half{height:365px;border:0;border-radius:0;box-shadow:none;padding:28px 14px;display:flex;flex-direction:column;align-items:center}.half+.half{border-left:1.5px solid #cbbcf8}.half .svg-icon{width:118px;height:118px;margin-bottom:16px}.balance-box{border-top:1.5px solid #d6dce7;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;background:#fff}.check{color:var(--green);font-size:41px;margin-left:18px}.mini-list{width:100%;margin-top:auto;border:1px solid var(--line);border-radius:9px;background:#fff;padding:8px 14px}.mini-list div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e4ebf4;padding:8px 2px;font-size:17px}.mini-list div:last-child{border-bottom:0}.mini-list b{font-weight:900}.mini-list.complete{margin-top:36px}.up{color:#f20d34}.command-grid{width:100%;max-width:1510px;margin:20px auto 0;display:grid;grid-template-columns:1.35fr 1.15fr .85fr .85fr;gap:14px}.command-panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}.command-panel h3{margin:0 0 12px;font-size:20px}.priority ol{margin:0;padding-left:20px}.priority li{padding:5px 0}.priority b{display:block}.priority span{color:#607088;font-size:14px}.load-row{display:grid;grid-template-columns:80px 1fr 55px;gap:12px;align-items:center;margin:10px 0}.load-row div{height:10px;background:#e8eef6;border-radius:99px;overflow:hidden}.load-row i{display:block;height:100%;background:#16803a;border-radius:99px}.load-row i.warn{background:#e7a400}.tat-num{font-size:58px;line-height:1;font-weight:900;color:#e87300}.tat p{margin:8px 0 0;color:#607088}.shift-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.shift-row:last-child{border-bottom:0}.shift-row b{font-size:20px}.alert-strip{width:100%;max-width:1510px;margin:20px auto 0;background:var(--navy);color:#fff;border-radius:9px;display:grid;grid-template-columns:160px repeat(6,1fr);align-items:center;min-height:98px;box-shadow:0 8px 22px rgba(14,43,70,.12);overflow:hidden}.alert-title{height:70%;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(255,255,255,.22);font-size:19px;font-weight:900}.alert-item{height:70%;display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:0 18px;border-right:1px solid rgba(255,255,255,.18);font-size:17px;font-weight:800}.alert-item:last-child{border-right:0}.alert-item svg{grid-row:1/3;width:39px;height:39px}.alert-item b{grid-column:2;font-size:30px;color:var(--red);line-height:1}.alert-item.amber b{color:#ffae00}.alert-item.blue svg{color:#77b4ff}.alert-item.amber svg{color:#65b45f}.alert-item.orange svg{color:#ff850a}.alert-item.cyan svg{color:#25c8d2}.alert-item.purple svg{color:#9d77ff}.alert-item.red svg{color:#ff4545}.command-footer{width:100%;max-width:1510px;margin:16px auto 0;display:flex;justify-content:space-between;color:#6e7d91;font-size:17px}.detail-layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 82px)}.sidebar{background:linear-gradient(180deg,var(--navy),#06223f);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:10px}.side-brand{display:flex;flex-direction:column;gap:2px;padding:4px 4px 22px}.side-brand span{font-size:32px}.side-brand b{font-size:24px}.side-brand small{color:#b9c9dd}.sidebar button{text-align:left;border:0;border-radius:8px;background:transparent;color:#fff;padding:12px 10px;font-size:16px;cursor:pointer}.sidebar button.side-active,.sidebar button:hover{background:#1565c0}.sidebar em{float:right;background:#ef4444;border-radius:999px;font-style:normal;padding:2px 8px}.side-status{margin-top:auto;background:rgba(255,255,255,.08);border-radius:10px;padding:12px;font-size:13px}.dashboard{padding:18px 22px 20px}.dash-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.dash-head h1{margin:0;font-size:28px}.dash-head p{margin:4px 0 0;color:#607088}.date-control{display:flex;gap:10px;align-items:center;color:#607088}.date-control button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;font-weight:700}.top-grid{display:grid;grid-template-columns:430px 1fr;gap:14px}.quick-search,.metric-row,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.quick-search{padding:16px 20px}.quick-search h3{margin:0 0 12px;color:#1266d8}.quick-search div{display:flex;gap:12px}.quick-search input{flex:1;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:16px}.quick-search button{border:0;border-radius:8px;background:#1266d8;color:#fff;font-weight:900;padding:0 22px}.quick-search small{display:block;margin-top:10px;color:#607088}.metric-row{display:grid;grid-template-columns:repeat(4,1fr);padding:18px}.metric-row div{border-right:1px solid var(--line);padding:0 18px}.metric-row div:last-child{border-right:0}.metric-row span{display:block;color:#607088}.metric-row b{display:block;font-size:30px;margin:4px 0}.metric-row small{color:#16803a}.warn-text{color:#d99000!important}.dash-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:14px;margin-top:14px}.panel{padding:16px}.panel h3{margin:0 0 14px}.table-panel table{width:100%;border-collapse:collapse}.table-panel th,.table-panel td{border-bottom:1px solid var(--line);padding:10px;text-align:left}.pill{border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}.pill.green{background:#dff7e9;color:#16803a}.pill.amber{background:#fff3cd;color:#b77900}.pill.cyan{background:#dffbff;color:#078693}.pill.red{background:#ffe4e4;color:#e11d48}.result-panel h3 span{float:right;background:#e8edf4;color:#607088;border-radius:999px;padding:5px 12px;font-size:14px}.empty-state{color:#607088;border:1px dashed #c8d5e5;border-radius:10px;padding:22px;text-align:center}.timeline{list-style:none;margin:12px 0 0;padding:0 0 0 12px;border-left:3px solid #d6dce7}.timeline li{padding:8px 0 8px 14px;color:#607088}.timeline li.done{color:#16803a}.timeline li.active{color:#1266d8;font-weight:800}dl{display:grid;grid-template-columns:90px 1fr 90px 1fr;gap:8px 12px;border-bottom:1px solid var(--line);padding-bottom:14px}dt{color:#607088}dd{margin:0;font-weight:700}@media(max-width:1500px){.workflow-row{grid-template-columns:220px 24px 480px 24px 220px 24px 220px 24px 220px}.big-number{font-size:50px}.flow-card h2{font-size:23px}.svg-icon{width:116px;height:116px}.half .svg-icon{width:108px;height:108px}.command-grid{grid-template-columns:1fr 1fr}.alert-strip{grid-template-columns:1fr 1fr 1fr}.alert-title{grid-column:1/-1;height:54px;border-bottom:1px solid rgba(255,255,255,.18);border-right:0}}@media(max-width:1200px){.topbar{grid-template-columns:1fr;gap:8px;height:auto;padding:14px}.meta{text-align:left}.workflow-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.arrow{display:none}.split-card{width:520px}.status-ribbon,.top-grid,.dash-grid,.command-grid{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr}.sidebar{display:none}.command-footer{flex-direction:column;gap:6px}}@media(max-height:850px) and (min-width:1300px){.topbar{height:74px}.command-shell{padding-top:16px}.status-ribbon{min-height:70px;margin-bottom:14px}.health-card,.ribbon-item{min-height:72px}.workflow-row{grid-template-columns:220px 24px 480px 24px 220px 24px 220px 24px 220px}.card-tall{height:405px;padding:24px 14px}.split-card{height:405px;grid-template-rows:320px 85px}.half{height:320px}.svg-icon{width:104px;height:104px}.half .svg-icon{width:96px;height:96px}.flow-card h2{font-size:22px;margin-bottom:16px}.big-number{font-size:45px}.unit{font-size:20px}.mini-list div{font-size:15px;padding:6px 2px}.command-grid{margin-top:14px}.alert-strip{min-height:82px;margin-top:14px}.alert-item b{font-size:26px}.command-footer{font-size:15px}}
+
+/* v0.5.2 fixes: restore v0.4 layout, center workflow, fullscreen one-page mode */
+.command-shell {
+  min-height: calc(100vh - 82px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.workflow-row.centered,
+.status-ribbon,
+.command-grid,
+.alert-strip,
+.command-footer {
+  margin-left: auto;
+  margin-right: auto;
+}
+.workflow-row.centered {
+  justify-content: center;
+}
+.flow-card.culture .unit,
+.flow-card.culture .mini-list b,
+.capacity .load-row b {
+  white-space: nowrap;
+}
+
+body.command-mode:fullscreen,
+html:fullscreen body.command-mode {
+  overflow: hidden;
+}
+html:fullscreen .topbar,
+body:fullscreen .topbar {
+  height: 66px;
+  padding: 8px 24px;
+}
+html:fullscreen .command-shell,
+body:fullscreen .command-shell {
+  height: calc(100vh - 66px);
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 28px 10px;
+  justify-content: space-between;
+}
+html:fullscreen .status-ribbon,
+body:fullscreen .status-ribbon {
+  min-height: 64px;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+html:fullscreen .health-card,
+html:fullscreen .ribbon-item,
+body:fullscreen .health-card,
+body:fullscreen .ribbon-item {
+  min-height: 62px;
+  padding: 8px 18px;
+}
+html:fullscreen .health-ring,
+body:fullscreen .health-ring {
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+}
+html:fullscreen .health-card h2,
+body:fullscreen .health-card h2 {
+  font-size: 20px;
+}
+html:fullscreen .health-card p,
+body:fullscreen .health-card p {
+  font-size: 13px;
+}
+html:fullscreen .ribbon-item b,
+body:fullscreen .ribbon-item b {
+  font-size: 22px;
+}
+html:fullscreen .workflow-row,
+body:fullscreen .workflow-row {
+  grid-template-columns: 210px 22px 450px 22px 210px 22px 210px 22px 210px;
+  gap: 10px;
+  max-width: 1440px;
+}
+html:fullscreen .card-tall,
+body:fullscreen .card-tall {
+  height: 365px;
+  padding: 18px 12px;
+}
+html:fullscreen .split-card,
+body:fullscreen .split-card {
+  height: 365px;
+  grid-template-rows: 270px 95px;
+}
+html:fullscreen .half,
+body:fullscreen .half {
+  height: 270px;
+  padding: 16px 10px;
+}
+html:fullscreen .svg-icon,
+body:fullscreen .svg-icon {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 10px;
+}
+html:fullscreen .half .svg-icon,
+body:fullscreen .half .svg-icon {
+  width: 90px;
+  height: 90px;
+}
+html:fullscreen .flow-card h2,
+body:fullscreen .flow-card h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+html:fullscreen .big-number,
+body:fullscreen .big-number {
+  font-size: 42px;
+}
+html:fullscreen .unit,
+body:fullscreen .unit {
+  font-size: 19px;
+}
+html:fullscreen .mini-list,
+body:fullscreen .mini-list {
+  margin-top: 16px;
+  padding: 8px 12px;
+}
+html:fullscreen .mini-list div,
+body:fullscreen .mini-list div {
+  font-size: 14px;
+  padding: 5px 2px;
+}
+html:fullscreen .balance-box,
+body:fullscreen .balance-box {
+  font-size: 22px;
+}
+html:fullscreen .command-grid,
+body:fullscreen .command-grid {
+  margin-top: 10px;
+  gap: 10px;
+  max-width: 1440px;
+}
+html:fullscreen .command-panel,
+body:fullscreen .command-panel {
+  padding: 10px 14px;
+}
+html:fullscreen .command-panel h3,
+body:fullscreen .command-panel h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+html:fullscreen .priority li,
+body:fullscreen .priority li {
+  padding: 2px 0;
+}
+html:fullscreen .priority span,
+body:fullscreen .priority span,
+html:fullscreen .tat p,
+body:fullscreen .tat p {
+  font-size: 12px;
+}
+html:fullscreen .load-row,
+body:fullscreen .load-row {
+  margin: 7px 0;
+}
+html:fullscreen .tat-num,
+body:fullscreen .tat-num {
+  font-size: 42px;
+}
+html:fullscreen .shift-row,
+body:fullscreen .shift-row {
+  padding: 6px 0;
+}
+html:fullscreen .alert-strip,
+body:fullscreen .alert-strip {
+  min-height: 74px;
+  margin-top: 10px;
+  max-width: 1440px;
+}
+html:fullscreen .alert-title,
+body:fullscreen .alert-title {
+  font-size: 17px;
+}
+html:fullscreen .alert-item,
+body:fullscreen .alert-item {
+  font-size: 15px;
+  padding: 0 12px;
+}
+html:fullscreen .alert-item svg,
+body:fullscreen .alert-item svg {
+  width: 32px;
+  height: 32px;
+}
+html:fullscreen .alert-item b,
+body:fullscreen .alert-item b {
+  font-size: 24px;
+}
+html:fullscreen .command-footer,
+body:fullscreen .command-footer {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+
+/* v0.5.3 detail view fixes */
+body.detail-mode { overflow: hidden; }
+body.detail-mode .topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+}
+body.detail-mode main {
+  padding-top: 82px;
+  height: 100vh;
+  overflow: hidden;
+}
+body.detail-mode #detailView.active-view {
+  height: calc(100vh - 82px);
+  overflow: hidden;
+}
+body.detail-mode .detail-layout {
+  height: calc(100vh - 82px);
+  min-height: 0;
+  overflow: hidden;
+}
+body.detail-mode .sidebar {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 82px);
+  overflow: hidden;
+}
+body.detail-mode .dashboard {
+  height: calc(100vh - 82px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+body.detail-mode .dash-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(214,224,236,.7);
+}
+.load-total {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font-weight:900;
+}
+.load-total b { color: var(--orange); font-size: 20px; }
+@media(max-width:1200px){
+  body.detail-mode main,
+  body.detail-mode #detailView.active-view,
+  body.detail-mode .detail-layout,
+  body.detail-mode .dashboard { height:auto; overflow:visible; }
+}
+
+
+/* v0.6.4 external incubator removal + corrected KPI definitions */
+.ribbon-item small{
+  display:block;
+  margin-top:4px;
+  font-size:12px;
+  line-height:1.25;
+  color:var(--muted);
+  font-weight:600;
+}
+.compact-alerts{
+  grid-template-columns:160px repeat(5,1fr) !important;
+}
+.compact-alerts .alert-item span{
+  line-height:1.2;
+}
+@media(max-width:1500px){
+  .compact-alerts{grid-template-columns:1fr 1fr 1fr !important;}
+}
+html:fullscreen .compact-alerts,
+body:fullscreen .compact-alerts{
+  grid-template-columns:150px repeat(5,1fr) !important;
+}
+@media(max-height:850px) and (min-width:1300px){
+  .ribbon-item small{font-size:11px;}
+}
+
+/* v0.6.8: clickable command-view cards and sidebar sections */
+.clickable,
+[data-focus],
+.sidebar button[data-nav] {
+  cursor: pointer;
+}
+.clickable:hover,
+[data-focus]:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.015);
+}
+.clickable:focus-visible,
+[data-focus]:focus-visible,
+.sidebar button:focus-visible {
+  outline: 3px solid rgba(18,102,216,.35);
+  outline-offset: 3px;
+}
+.flow-card,
+.split-card,
+.command-panel,
+.alert-item,
+.health-card,
+.ribbon-item {
+  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+}
+
+
+/* v0.6.9 Detail Clean: remove duplicated right-side panels on focused pages */
+body.detail-mode .sidebar { padding-top: 24px; }
+body.detail-mode .side-brand { display: none !important; }
+body.detail-mode .dashboard { padding-top: 14px; }
+body.detail-mode .dash-head { margin-top: 0; }
+.dash-grid.single-layout,
+.dash-grid.culture-layout,
+.dash-grid.search-layout { grid-template-columns: 1fr; }
+.dash-grid.single-layout .table-panel,
+.dash-grid.culture-layout .table-panel,
+.dash-grid.search-layout .table-panel { grid-column: 1 / -1; }
+.dash-grid.single-layout .result-panel,
+.dash-grid.single-layout .location-panel,
+.dash-grid.single-layout .event-panel,
+.dash-grid.culture-layout .result-panel,
+.dash-grid.culture-layout .location-panel,
+.dash-grid.culture-layout .event-panel { display: none !important; }
+.dash-grid.search-layout .location-panel,
+.dash-grid.search-layout .event-panel { display: none !important; }
+.dash-grid.search-layout { grid-template-columns: 1.2fr .8fr; }
+.dash-grid.search-layout .table-panel { grid-column: auto; }
+.dash-grid.search-layout .result-panel { display:block; }
+.wl-tabs { display:flex; gap:22px; border-bottom:1px solid var(--line); margin:12px 0 8px; }
+.wl-tabs button { border:0; background:transparent; padding:0 0 10px; font-size:18px; font-weight:900; color:#607088; cursor:pointer; }
+.wl-tabs button.active { color:#071326; border-bottom:3px solid #1266d8; }
+.dash-grid.culture-layout .table-panel { min-height: 560px; }
+.dash-grid.culture-layout table th,
+.dash-grid.culture-layout table td { padding: 13px 16px; }
+body.detail-mode:fullscreen main,
+html:fullscreen body.detail-mode main { padding-top: 66px; }
+body.detail-mode:fullscreen .topbar,
+html:fullscreen body.detail-mode .topbar { height:66px; }
+body.detail-mode:fullscreen #detailView.active-view,
+html:fullscreen body.detail-mode #detailView.active-view,
+body.detail-mode:fullscreen .detail-layout,
+html:fullscreen body.detail-mode .detail-layout,
+body.detail-mode:fullscreen .dashboard,
+html:fullscreen body.detail-mode .dashboard { height: calc(100vh - 66px); }
+body.detail-mode:fullscreen .sidebar,
+html:fullscreen body.detail-mode .sidebar { height: calc(100vh - 66px); }
+
+
+/* v0.6.10 Detail Refined */
+.sidebar button[data-nav]{display:flex;align-items:center;gap:10px;min-height:44px;}
+.sidebar .side-ico{width:20px;height:20px;flex:0 0 20px;}
+.sidebar button[data-nav] span{display:inline-block;}
+.sidebar button[data-nav] em{margin-left:auto;float:none;}
+body.detail-mode .top-grid{display:none;}
+body.detail-mode.detail-overview .top-grid{display:grid;}
+body.detail-mode .date-control{display:flex;}
+body.detail-mode.detail-overview .date-control{display:none;}
+#exportBtn{background:#fff;color:#071326;}
+#exportBtn:hover{background:#f5f8fc;}
+body.detail-mode.detail-focused .dashboard{padding-top:18px;}
+body.detail-mode.detail-focused .dash-head{padding-bottom:12px;}
+body.detail-mode.detail-focused .dash-grid{margin-top:8px;}
+body.detail-mode.detail-focused .table-panel{min-height:360px;}
+body.detail-mode:fullscreen main,
+html:fullscreen body.detail-mode main{padding-top:0;}
+body.detail-mode:fullscreen .detail-layout,
+html:fullscreen body.detail-mode .detail-layout{height:calc(100vh - 66px);}
+body.detail-mode:fullscreen .dashboard,
+html:fullscreen body.detail-mode .dashboard{height:calc(100vh - 66px);overflow:auto;}
+body.detail-mode:fullscreen .sidebar,
+html:fullscreen body.detail-mode .sidebar{height:calc(100vh - 66px);}
+
+/* v0.6.12 Stable Metrics - user requested refinements */
+.status-ribbon{display:none!important;}
+.workflow-row.centered{
+  grid-template-columns:210px 24px 220px 24px 480px 24px 220px 24px 220px 24px 220px;
+  max-width:1580px;
+}
+.flow-card.rate{border-color:#68b66a;background:#f4fff5;}
+.flow-card.rate h2{color:var(--green);}
+.flow-card.rate .big-number{color:var(--green);font-size:44px;}
+.flow-card.rate .unit{font-size:18px;color:#607088;}
+.big-rate{width:112px;height:112px;margin:0 auto 18px;}
+.big-rate span{width:82px;height:82px;font-size:25px;}
+body.command-mode:fullscreen .workflow-row.centered,
+html:fullscreen body.command-mode .workflow-row.centered{
+  grid-template-columns:190px 22px 205px 22px 430px 22px 205px 22px 205px 22px 205px;
+  gap:7px;
+}
+body.command-mode:fullscreen .flow-card.rate .big-number,
+html:fullscreen body.command-mode .flow-card.rate .big-number{font-size:36px;}
+body.command-mode:fullscreen .big-rate,
+html:fullscreen body.command-mode .big-rate{width:88px;height:88px;margin-bottom:12px;}
+body.command-mode:fullscreen .big-rate span,
+html:fullscreen body.command-mode .big-rate span{width:64px;height:64px;font-size:20px;}
+.sidebar button[data-nav="alerts"] span{font-weight:800;}
+/* Fullscreen detail: keep header visible and avoid clipping */
+body.detail-mode:fullscreen main,
+html:fullscreen body.detail-mode main{padding-top:0!important;}
+body.detail-mode:fullscreen .topbar,
+html:fullscreen body.detail-mode .topbar{height:70px!important;min-height:70px!important;}
+body.detail-mode:fullscreen .detail-layout,
+html:fullscreen body.detail-mode .detail-layout{min-height:calc(100vh - 70px)!important;height:calc(100vh - 70px)!important;}
+body.detail-mode:fullscreen .dashboard,
+html:fullscreen body.detail-mode .dashboard{height:calc(100vh - 70px)!important;overflow:auto!important;padding-top:16px!important;}
+body.detail-mode:fullscreen .sidebar,
+html:fullscreen body.detail-mode .sidebar{height:calc(100vh - 70px)!important;overflow:auto!important;}
+/* Report charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.chart-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;min-height:170px;}
+.chart-card.full{grid-column:1/-1;min-height:150px;}
+.chart-card b{display:block;margin-bottom:12px;}
+.chart-card small{display:block;color:#607088;margin-top:10px;}
+.donut{--p:75;width:122px;height:122px;border-radius:50%;margin:auto;background:conic-gradient(var(--green) calc(var(--p)*1%),#e7eef7 0);display:flex;align-items:center;justify-content:center;}
+.donut span{width:82px;height:82px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:var(--green);}
+.bar-chart p{display:grid;grid-template-columns:60px 1fr 50px;gap:10px;align-items:center;margin:10px 0;}
+.bar-chart i{height:10px;background:var(--blue);border-radius:999px;display:block;}
+.line-chart{height:110px;color:var(--blue);background:linear-gradient(#fff,#f7fbff);border:1px solid #edf2f7;border-radius:8px;padding:8px;}
+.line-chart svg{width:100%;height:100%;}
+@media(max-width:1500px){
+  .workflow-row.centered{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
+  .flow-card.rate{width:220px;}
+  .arrow{display:none;}
+}
+
+/* v0.6.13 Web App + RWD final patch */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: auto; }
+body.command-mode { min-width: 0; }
+body.detail-mode { min-width: 0; }
+
+/* Better fullscreen: use normal document flow, avoid clipping under top bar */
+:fullscreen body,
+body:fullscreen { width: 100%; min-height: 100%; overflow: auto; }
+body.command-mode:fullscreen .command-shell,
+html:fullscreen body.command-mode .command-shell { min-height: calc(100vh - 70px); overflow: visible; }
+body.detail-mode:fullscreen,
+html:fullscreen body.detail-mode { overflow: hidden; }
+body.detail-mode:fullscreen main,
+html:fullscreen body.detail-mode main { padding-top: 70px !important; height: 100vh !important; overflow: hidden !important; }
+body.detail-mode:fullscreen .topbar,
+html:fullscreen body.detail-mode .topbar { position: fixed !important; top: 0; left: 0; right: 0; height: 70px !important; z-index: 1000; }
+body.detail-mode:fullscreen #detailView.active-view,
+html:fullscreen body.detail-mode #detailView.active-view,
+body.detail-mode:fullscreen .detail-layout,
+html:fullscreen body.detail-mode .detail-layout { height: calc(100vh - 70px) !important; min-height: 0 !important; overflow: hidden !important; }
+body.detail-mode:fullscreen .dashboard,
+html:fullscreen body.detail-mode .dashboard { height: calc(100vh - 70px) !important; overflow-y: auto !important; overflow-x: hidden !important; }
+body.detail-mode:fullscreen .sidebar,
+html:fullscreen body.detail-mode .sidebar { height: calc(100vh - 70px) !important; overflow-y: auto !important; }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .topbar { height: auto; min-height: 72px; display:flex; flex-wrap:wrap; justify-content:space-between; padding:10px 14px; gap:10px; }
+  .brand-mark { width:34px; height:34px; }
+  .brand-line strong { font-size:26px; }
+  .brand-line span { font-size:18px; }
+  .brand-sub { font-size:12px; }
+  .mode-switch { order:3; width:100%; justify-content:center; }
+  .mode-switch button { font-size:15px; padding:9px 12px; }
+  .meta { font-size:14px; }
+  .command-shell { padding:14px; }
+  .workflow-row.centered { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:100%; }
+  .workflow-row .arrow { display:none; }
+  .flow-card.rate, .flow-card.card-tall, .split-card { width: calc(50% - 12px); min-width: 300px; max-width: 430px; height:auto; min-height: 310px; }
+  .split-card { grid-template-rows:auto auto; }
+  .split-top { min-height: 230px; }
+  .half { height:auto; min-height:230px; }
+  .svg-icon { width:86px; height:86px; margin-bottom:12px; }
+  .half .svg-icon { width:78px; height:78px; }
+  .big-rate { width:92px; height:92px; }
+  .big-rate span { width:66px; height:66px; font-size:20px; }
+  .flow-card h2 { font-size:20px; margin-bottom:12px; }
+  .big-number { font-size:40px; }
+  .unit { font-size:18px; }
+  .command-grid { grid-template-columns:1fr 1fr; max-width:900px; }
+  .alert-strip { display:grid; grid-template-columns:1fr; max-width:900px; }
+  .alert-title, .alert-item { min-height:64px; border-right:0; border-bottom:1px solid rgba(255,255,255,.18); }
+  .detail-layout { display:block; min-height:auto; }
+  body.detail-mode { overflow:auto; }
+  body.detail-mode main, body.detail-mode #detailView.active-view, body.detail-mode .detail-layout, body.detail-mode .dashboard { height:auto; overflow:visible; }
+  body.detail-mode .topbar { position:sticky; top:0; }
+  body.detail-mode .sidebar { position:sticky; top:0; z-index:50; height:auto; overflow-x:auto; overflow-y:hidden; flex-direction:row; padding:10px; gap:6px; }
+  body.detail-mode .sidebar button { flex:0 0 auto; white-space:nowrap; padding:10px 12px; }
+  body.detail-mode .side-status { display:none; }
+  .dashboard { padding:14px; }
+  .top-grid, .dash-grid, .dash-grid.search-layout { grid-template-columns:1fr; }
+  .metric-row { grid-template-columns:repeat(2,1fr); }
+  .panel { overflow-x:auto; }
+  table { min-width:760px; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  body { background:#eef4fa; overflow-x:hidden; }
+  .topbar { align-items:flex-start; }
+  .brand-wrap { width:100%; }
+  .brand-mark { width:28px; height:28px; }
+  .brand-line { gap:7px; align-items:center; }
+  .brand-line strong { font-size:24px; }
+  .brand-line span { font-size:14px; line-height:1.1; }
+  .brand-sub { font-size:11px; }
+  .mode-switch { justify-content:flex-start; overflow-x:auto; padding-bottom:2px; }
+  .mode-switch button { font-size:14px; padding:8px 10px; white-space:nowrap; }
+  .meta { width:100%; display:flex; justify-content:space-between; text-align:left; font-size:13px; }
+  .command-shell { padding:12px 10px 18px; }
+  .workflow-row.centered { display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+  .flow-card.rate, .flow-card.card-tall, .split-card { width:100%; min-width:0; max-width:none; min-height:auto; }
+  .card-tall { padding:18px 12px; }
+  .split-top { grid-template-columns:1fr; }
+  .half + .half { border-left:0; border-top:1.5px solid #cbbcf8; }
+  .half { min-height:auto; padding:18px 12px; }
+  .balance-box { min-height:72px; font-size:20px; }
+  .svg-icon, .half .svg-icon { width:76px; height:76px; margin-bottom:8px; }
+  .flow-card h2 { font-size:20px; margin-bottom:8px; }
+  .big-number { font-size:38px; }
+  .unit { font-size:16px; margin-top:4px; }
+  .mini-list { margin-top:14px; }
+  .command-grid { grid-template-columns:1fr; gap:10px; }
+  .command-panel { padding:14px; }
+  .alert-strip { margin-top:12px; border-radius:10px; }
+  .alert-title { justify-content:flex-start; padding-left:18px; }
+  .alert-item { grid-template-columns:42px 1fr; padding:10px 16px; min-height:68px; }
+  .alert-item b { font-size:24px; }
+  .command-footer { display:block; font-size:12px; }
+  .command-footer span { display:block; margin:5px 0; }
+  .dashboard { padding:12px 10px; }
+  .dash-head { display:block; }
+  .dash-head h1 { font-size:24px; }
+  .date-control { margin-top:10px; }
+  .quick-search div { flex-direction:column; }
+  .quick-search button { min-height:42px; }
+  .metric-row { grid-template-columns:1fr; }
+  .metric-row div { border-right:0; border-bottom:1px solid var(--line); }
+  .metric-row div:last-child { border-bottom:0; }
+  .panel { padding:12px; }
+  .chart-grid { grid-template-columns:1fr; }
+}
+
+/* v0.6.14 Mobile RWD polish: compact Workflow Alerts + reliable tap targets */
+@media (max-width: 760px) {
+  html, body { width: 100%; overflow-x: hidden; }
+  body { -webkit-text-size-adjust: 100%; }
+  .command-shell { padding: 12px 10px 20px !important; }
+  .command-grid { gap: 10px !important; margin-top: 12px !important; }
+  .command-panel { padding: 14px 14px !important; border-radius: 14px !important; }
+
+  /* Workflow Alerts should be readable cards, not squeezed columns */
+  .alert-strip {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 14px auto 0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+  .alert-title {
+    height: auto !important;
+    min-height: 48px !important;
+    justify-content: flex-start !important;
+    padding: 14px 16px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.16) !important;
+    font-size: 19px !important;
+  }
+  .alert-item {
+    display: grid !important;
+    grid-template-columns: 38px minmax(0, 1fr) auto !important;
+    grid-template-rows: auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-height: 58px !important;
+    padding: 12px 14px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.14) !important;
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: rgba(255,255,255,.16);
+  }
+  .alert-item:last-child { border-bottom: 0 !important; }
+  .alert-item svg {
+    grid-row: auto !important;
+    grid-column: 1 !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .alert-item span {
+    grid-column: 2 !important;
+    display: block !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.25 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    text-align: left !important;
+  }
+  .alert-item b {
+    grid-column: 3 !important;
+    display: block !important;
+    white-space: nowrap !important;
+    font-size: 25px !important;
+    line-height: 1 !important;
+    text-align: right !important;
+  }
+
+  /* Mobile cards: keep taps responsive */
+  [data-focus], .sidebar button[data-nav], .mode-switch button, .tab-btn {
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: rgba(18,102,216,.18);
+  }
+
+  /* Mobile detail view layout */
+  .detail-layout { display: block !important; min-height: auto !important; }
+  body.detail-mode .sidebar {
+    display: flex !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    flex-direction: row !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  body.detail-mode .sidebar button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 42px !important;
+  }
+  body.detail-mode .side-status { display: none !important; }
+  .dashboard { padding: 12px 10px 20px !important; }
+  .dash-head { display: block !important; }
+  .dash-head h1 { font-size: 24px !important; }
+  .date-control { margin-top: 10px; flex-wrap: wrap; }
+  .top-grid, .dash-grid, .metric-row { display: grid !important; grid-template-columns: 1fr !important; }
+  .metric-row div { border-right: 0 !important; border-bottom: 1px solid var(--line); padding: 12px 0 !important; }
+  .metric-row div:last-child { border-bottom: 0 !important; }
+  .quick-search div { flex-direction: column !important; }
+  .quick-search button { min-height: 44px; }
+  .panel { overflow-x: auto; }
+  .table-panel table { min-width: 720px; }
+}
+
+@media (max-width: 430px) {
+  .topbar { padding: 10px 12px !important; }
+  .brand-line strong { font-size: 24px !important; }
+  .brand-line span { font-size: 15px !important; white-space: normal !important; }
+  .brand-sub { font-size: 11px !important; }
+  .brand-mark { width: 34px !important; height: 34px !important; }
+  .mode-switch { width: 100%; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px !important; }
+  .mode-switch button { font-size: 14px !important; padding: 10px 6px !important; }
+  .meta { font-size: 13px !important; }
+  .flow-card, .split-card { width: 100% !important; max-width: 100% !important; }
+  .card-tall { height: auto !important; min-height: 260px !important; padding: 20px 14px !important; }
+  .split-card { height: auto !important; display: block !important; }
+  .split-top { grid-template-columns: 1fr !important; }
+  .half { height: auto !important; min-height: 220px !important; border-left: 0 !important; border-bottom: 1px solid #d6dce7; }
+  .balance-box { min-height: 70px !important; padding: 10px !important; font-size: 18px !important; }
+  .svg-icon { width: 90px !important; height: 90px !important; }
+  .big-number { font-size: 42px !important; }
+  .alert-item span { font-size: 15px !important; }
+  .alert-item b { font-size: 22px !important; }
+  .command-footer { font-size: 14px !important; padding: 0 4px; }
+}
+
+/* v0.6.16: search / Plate tracking page keeps the query box visible. */
+body.detail-mode.detail-search .top-grid{display:grid !important;grid-template-columns:1fr !important;margin-bottom:14px;}
+body.detail-mode.detail-search .metric-row{display:none !important;}
+body.detail-mode.detail-search .quick-search{max-width:720px;}
+body.detail-mode.detail-search .quick-search h3::after{content:" / Plate 追蹤";}
+@media(max-width:768px){body.detail-mode.detail-search .quick-search{max-width:none;width:100%;}}
+
+/* v0.6.17: WASP1/WASP2 detail inside WASP card */
+.wasp-lines{margin-top:10px;max-width:190px;padding:6px 10px;}
+.wasp-lines div{font-size:14px;padding:4px 2px;}
+.half .wasp-lines{margin-top:8px;}
+@media(max-height:850px) and (min-width:1300px){.wasp-lines{margin-top:8px}.wasp-lines div{font-size:13px;padding:4px 2px}}
+@media(max-width:640px){.wasp-lines{max-width:none;width:90%;}}
+
+/* v0.6.17: Query page swaps result/history panels */
+.dash-grid.search-layout .result-panel{order:1;}
+.dash-grid.search-layout .table-panel{order:2;}
+@media(max-width:760px){.dash-grid.search-layout .result-panel{order:1}.dash-grid.search-layout .table-panel{order:2}}
+
+
+/* v0.6.19: keep WASP1/WASP2 visible above balance row */
+.split-card .wasp.half{overflow:visible;}
+.wasp .wasp-lines{position:relative; z-index:4; margin-top:8px; margin-bottom:8px; background:#fff;}
+.balance-box{position:relative; z-index:2;}
+@media(max-height:850px) and (min-width:1300px){
+  .split-card{height:430px !important; grid-template-rows:340px 90px !important;}
+  .split-card .half{height:340px !important; padding-top:18px !important; padding-bottom:8px !important;}
+  .half .svg-icon{width:88px !important;height:88px !important;margin-bottom:8px !important;}
+  .half h2{font-size:20px !important;margin-bottom:8px !important;}
+  .half .big-number{font-size:42px !important;}
+  .half .unit{font-size:18px !important;margin-top:4px !important;}
+  .wasp-lines{max-width:178px !important;padding:4px 10px !important;margin-top:6px !important;}
+  .wasp-lines div{font-size:13px !important;padding:3px 2px !important;}
+  .balance-box{font-size:21px !important;}
+}
+/* Query history rows are clickable */
+body.detail-search #trackingRows tr{cursor:pointer;}
+body.detail-search #trackingRows tr:hover{background:#f3f8ff;}
+
+
+/* v0.6.20: remove arrow after onboarding rate and rebalance workflow grid */
+.workflow-row.centered{
+  grid-template-columns:210px 220px 24px 480px 24px 220px 24px 220px 24px 220px !important;
+}
+body.command-mode:fullscreen .workflow-row.centered,
+html:fullscreen body.command-mode .workflow-row.centered{
+  grid-template-columns:190px 205px 22px 430px 22px 205px 22px 205px 22px 205px !important;
+}
+
+/* v0.6.20: keep WASP1/WASP2 inside WASP half-card and keep balance row readable */
+.split-card{overflow:hidden !important;}
+.split-card .half{position:relative; overflow:hidden !important;}
+.wasp .wasp-lines{
+  position:absolute !important;
+  left:22px !important;
+  right:22px !important;
+  bottom:12px !important;
+  max-width:none !important;
+  width:auto !important;
+  margin:0 !important;
+  z-index:2 !important;
+  padding:6px 12px !important;
+  background:#fff !important;
+}
+.wasp .wasp-lines div{font-size:14px !important;padding:4px 2px !important;}
+.balance-box{z-index:3 !important; font-size:21px !important; padding:0 14px; text-align:center; line-height:1.25;}
+@media(max-height:850px) and (min-width:1300px){
+  .split-card{height:430px !important; grid-template-rows:330px 100px !important;}
+  .split-card .half{height:330px !important; padding-top:18px !important; padding-bottom:8px !important;}
+  .wasp .wasp-lines{left:20px !important;right:20px !important;bottom:10px !important;padding:5px 10px !important;}
+  .wasp .wasp-lines div{font-size:13px !important;padding:3px 2px !important;}
+  .balance-box{font-size:19px !important;}
+}
+@media(max-width:1200px){
+  .workflow-row.centered{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:14px !important;}
+}
+@media(max-width:430px){
+  .wasp .wasp-lines{position:static !important;margin-top:10px !important;width:90% !important;}
+}
+
+/* v0.6.21: fullscreen WASP split-card stability fix */
+html:fullscreen body.command-mode .split-card,
+body.command-mode:fullscreen .split-card{
+  height: 405px !important;
+  grid-template-rows: 305px 100px !important;
+}
+html:fullscreen body.command-mode .split-card .half,
+body.command-mode:fullscreen .split-card .half{
+  height: 305px !important;
+  padding-top: 14px !important;
+  padding-bottom: 10px !important;
+  overflow: hidden !important;
+}
+html:fullscreen body.command-mode .half .svg-icon,
+body.command-mode:fullscreen .half .svg-icon{
+  width: 82px !important;
+  height: 82px !important;
+  margin-bottom: 6px !important;
+}
+html:fullscreen body.command-mode .half h2,
+body.command-mode:fullscreen .half h2{
+  font-size: 19px !important;
+  margin-bottom: 7px !important;
+}
+html:fullscreen body.command-mode .half .big-number,
+body.command-mode:fullscreen .half .big-number{
+  font-size: 39px !important;
+}
+html:fullscreen body.command-mode .half .unit,
+body.command-mode:fullscreen .half .unit{
+  font-size: 17px !important;
+  margin-top: 3px !important;
+}
+html:fullscreen body.command-mode .wasp .wasp-lines,
+body.command-mode:fullscreen .wasp .wasp-lines{
+  position: absolute !important;
+  left: 18px !important;
+  right: 18px !important;
+  bottom: 14px !important;
+  padding: 5px 10px !important;
+  max-width: none !important;
+  background: #fff !important;
+  z-index: 5 !important;
+}
+html:fullscreen body.command-mode .wasp .wasp-lines div,
+body.command-mode:fullscreen .wasp .wasp-lines div{
+  font-size: 13px !important;
+  padding: 3px 2px !important;
+}
+html:fullscreen body.command-mode .balance-box,
+body.command-mode:fullscreen .balance-box{
+  min-height: 100px !important;
+  font-size: 18px !important;
+  padding: 0 12px !important;
+  line-height: 1.25 !important;
+  z-index: 3 !important;
+}
+html:fullscreen body.command-mode .workflow-row.centered,
+body.command-mode:fullscreen .workflow-row.centered{
+  align-items: center !important;
+}
+
+
+/* v0.6.23 Final Mobile Restore + Desktop Fullscreen Guard */
+@media (max-width: 760px) {
+  html, body { width: 100% !important; min-width: 0 !important; overflow-x: hidden !important; }
+  body { background: var(--bg) !important; font-size: 16px !important; -webkit-text-size-adjust: 100% !important; }
+  .topbar { position: relative !important; height: auto !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 10px !important; padding: 12px 12px !important; }
+  .brand-wrap { width: 100% !important; display: flex !important; align-items: center !important; gap: 10px !important; }
+  .brand-mark { width: 34px !important; height: 34px !important; flex: 0 0 34px !important; }
+  .brand-line { display: flex !important; gap: 8px !important; align-items: baseline !important; white-space: normal !important; }
+  .brand-line strong { font-size: 26px !important; line-height: 1 !important; }
+  .brand-line span { font-size: 14px !important; line-height: 1.15 !important; }
+  .brand-sub { font-size: 11px !important; line-height: 1.2 !important; }
+  .mode-switch { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; width: 100% !important; order: 2 !important; }
+  .mode-switch button { font-size: 14px !important; padding: 9px 6px !important; border-radius: 999px !important; }
+  .meta { order: 3 !important; display: grid !important; grid-template-columns: 1fr !important; gap: 4px !important; width: 100% !important; font-size: 13px !important; text-align: left !important; }
+  main { width: 100% !important; overflow-x: hidden !important; }
+  .command-shell { width: 100% !important; padding: 12px 10px 22px !important; min-height: auto !important; }
+  .workflow-row.centered { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 12px !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+  .workflow-row .arrow { display: none !important; }
+  .flow-card.rate, .flow-card.card-tall, .split-card, .flow-card { width: 100% !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; }
+  .card-tall { padding: 20px 14px !important; }
+  .flow-card h2 { font-size: 22px !important; margin: 8px 0 10px !important; }
+  .big-number { font-size: 44px !important; }
+  .unit { font-size: 18px !important; }
+  .svg-icon, .half .svg-icon { width: 88px !important; height: 88px !important; margin-bottom: 8px !important; }
+  .big-rate { width: 100px !important; height: 100px !important; }
+  .big-rate span { width: 72px !important; height: 72px !important; font-size: 20px !important; }
+  .split-card { display: block !important; overflow: visible !important; border-radius: 14px !important; }
+  .split-top { display: grid !important; grid-template-columns: 1fr !important; min-height: 0 !important; }
+  .half { height: auto !important; min-height: 220px !important; padding: 20px 14px !important; border: 0 !important; overflow: visible !important; }
+  .half + .half { border-top: 1.5px solid #cbbcf8 !important; border-left: 0 !important; }
+  .wasp .wasp-lines, html:fullscreen body.command-mode .wasp .wasp-lines, body.command-mode:fullscreen .wasp .wasp-lines { position: static !important; left: auto !important; right: auto !important; bottom: auto !important; width: 92% !important; max-width: none !important; margin: 12px auto 0 !important; padding: 8px 12px !important; }
+  .balance-box, html:fullscreen body.command-mode .balance-box, body.command-mode:fullscreen .balance-box { min-height: 72px !important; height: auto !important; padding: 12px 14px !important; font-size: 18px !important; line-height: 1.35 !important; }
+  .command-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; margin-top: 14px !important; width: 100% !important; max-width: 100% !important; }
+  .command-panel { padding: 16px !important; border-radius: 14px !important; }
+  .alert-strip { display: block !important; width: 100% !important; max-width: 100% !important; margin-top: 14px !important; border-radius: 16px !important; overflow: hidden !important; }
+  .alert-title { height: auto !important; min-height: 52px !important; justify-content: flex-start !important; padding: 14px 18px !important; border-right: 0 !important; border-bottom: 1px solid rgba(255,255,255,.18) !important; }
+  .alert-item { display: grid !important; grid-template-columns: 42px 1fr auto !important; grid-template-rows: auto !important; gap: 12px !important; align-items: center !important; min-height: 66px !important; padding: 12px 16px !important; border-right: 0 !important; border-bottom: 1px solid rgba(255,255,255,.16) !important; }
+  .alert-item svg { grid-column: 1 !important; grid-row: auto !important; width: 34px !important; height: 34px !important; }
+  .alert-item span { grid-column: 2 !important; font-size: 17px !important; line-height: 1.2 !important; white-space: normal !important; text-align: left !important; }
+  .alert-item b { grid-column: 3 !important; font-size: 26px !important; white-space: nowrap !important; text-align: right !important; }
+  .command-footer { display: block !important; font-size: 14px !important; margin-top: 14px !important; }
+  .command-footer span { display: block !important; margin: 6px 0 !important; }
+  .detail-layout { display: block !important; min-height: auto !important; }
+  body.detail-mode .sidebar { display: flex !important; position: sticky !important; top: 0 !important; z-index: 60 !important; flex-direction: row !important; overflow-x: auto !important; overflow-y: hidden !important; gap: 6px !important; padding: 8px 10px !important; width: 100% !important; height: auto !important; }
+  body.detail-mode .sidebar button { flex: 0 0 auto !important; white-space: nowrap !important; min-height: 42px !important; }
+  body.detail-mode .side-status { display: none !important; }
+  .dashboard { padding: 12px 10px 22px !important; }
+  .dash-head { display: block !important; }
+  .dash-head h1 { font-size: 24px !important; }
+  .top-grid, .dash-grid, .dash-grid.search-layout, .metric-row { display: grid !important; grid-template-columns: 1fr !important; }
+  .quick-search div { flex-direction: column !important; }
+  .quick-search button { min-height: 44px !important; }
+  .metric-row div { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 12px 0 !important; }
+  .panel { overflow-x: auto !important; }
+  table { min-width: 720px !important; }
+}
+
+/* Desktop fullscreen: keep WASP split information readable without touching mobile */
+@media (min-width: 761px) {
+  body.command-mode:fullscreen .workflow-row.centered,
+  html:fullscreen body.command-mode .workflow-row.centered { align-items: center !important; }
+  body.command-mode:fullscreen .split-card,
+  html:fullscreen body.command-mode .split-card { height: 430px !important; grid-template-rows: 325px 105px !important; }
+  body.command-mode:fullscreen .split-card .half,
+  html:fullscreen body.command-mode .split-card .half { height: 325px !important; padding-top: 16px !important; padding-bottom: 8px !important; overflow: hidden !important; }
+  body.command-mode:fullscreen .wasp .wasp-lines,
+  html:fullscreen body.command-mode .wasp .wasp-lines { position: absolute !important; left: 20px !important; right: 20px !important; bottom: 10px !important; width: auto !important; max-width: none !important; margin: 0 !important; z-index: 5 !important; }
+  body.command-mode:fullscreen .balance-box,
+  html:fullscreen body.command-mode .balance-box { min-height: 105px !important; font-size: 18px !important; line-height: 1.28 !important; padding: 0 12px !important; }
+}
+
+
+/* v0.6.27 RC from v0.6.23: non-destructive fixes */
+.timeline li.risk{color:#e11d48!important;font-weight:900;background:#fff1f2;border-radius:8px;padding-left:14px;margin:3px 0;}
+.result-panel h3 span.red,.result-panel h3 span.risk{background:#ffe4e4!important;color:#e11d48!important;}
+.result-panel h3 span.amber{background:#fff3cd!important;color:#b77900!important;}
+.result-panel h3 span.cyan{background:#dffbff!important;color:#078693!important;}
+.result-panel h3 span.green{background:#dff7e9!important;color:#16803a!important;}
+
+/* Keep v0.6.23 desktop layout stable; only prevent WASP split clipping */
+@media (min-width: 761px){
+  .split-card{overflow:hidden!important;}
+  .split-card .half{position:relative!important;}
+  .wasp .wasp-lines{position:absolute!important;left:22px!important;right:22px!important;bottom:14px!important;width:auto!important;max-width:none!important;margin:0!important;z-index:5!important;background:#fff!important;}
+  .balance-box{position:relative!important;z-index:3!important;min-height:92px!important;line-height:1.25!important;}
+  body.command-mode:fullscreen .workflow-row.centered,
+  html:fullscreen body.command-mode .workflow-row.centered{transform:none!important;}
+  body.command-mode:fullscreen .split-card,
+  html:fullscreen body.command-mode .split-card{height:430px!important;grid-template-rows:320px 110px!important;}
+  body.command-mode:fullscreen .split-card .half,
+  html:fullscreen body.command-mode .split-card .half{height:320px!important;}
+}
+
+/* Search history remains clickable */
+body.detail-search #trackingRows tr{cursor:pointer;}
+body.detail-search #trackingRows tr:hover{background:#f3f8ff!important;}
+
+/* Mobile: preserve v0.6.23 standalone responsive layout */
+@media (max-width:760px){
+  .timeline li.risk{font-size:16px!important;}
+  .result-panel dl{grid-template-columns:82px 1fr!important;}
+}
+
+
+/* v0.6.28 Layout Sync from v0.6.23
+   - Desktop / fullscreen use the same workflow sizes
+   - Workflow Alerts width aligns with workflow row
+   - Detail overview metric cards are clickable
+   - MSS / WASP have dedicated detail navigation
+*/
+.metric-click{cursor:pointer;border-radius:8px;transition:background .15s,transform .15s;}
+.metric-click:hover{background:#f3f8ff;transform:translateY(-1px);}
+.metric-click:focus{outline:2px solid #5aa0ff;outline-offset:2px;}
+@media (min-width:1201px){
+  body.command-mode .command-shell,
+  html:fullscreen body.command-mode .command-shell,
+  body.command-mode:fullscreen .command-shell{
+    padding-left:24px!important;
+    padding-right:24px!important;
+    align-items:center!important;
+  }
+  body.command-mode .workflow-row.centered,
+  html:fullscreen body.command-mode .workflow-row.centered,
+  body.command-mode:fullscreen .workflow-row.centered{
+    width:min(1626px,96vw)!important;
+    max-width:none!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    display:grid!important;
+    grid-template-columns:190px 205px 24px 430px 24px 205px 24px 205px 24px 205px!important;
+    gap:10px!important;
+    align-items:center!important;
+    transform:none!important;
+  }
+  body.command-mode .card-tall,
+  html:fullscreen body.command-mode .card-tall,
+  body.command-mode:fullscreen .card-tall{
+    height:430px!important;
+    padding:24px 14px!important;
+  }
+  body.command-mode .split-card,
+  html:fullscreen body.command-mode .split-card,
+  body.command-mode:fullscreen .split-card{
+    height:430px!important;
+    grid-template-rows:320px 110px!important;
+    overflow:hidden!important;
+  }
+  body.command-mode .split-card .half,
+  html:fullscreen body.command-mode .split-card .half,
+  body.command-mode:fullscreen .split-card .half{
+    height:320px!important;
+    padding:18px 12px 8px!important;
+    overflow:hidden!important;
+  }
+  body.command-mode .svg-icon,
+  html:fullscreen body.command-mode .svg-icon,
+  body.command-mode:fullscreen .svg-icon{width:96px!important;height:96px!important;margin-bottom:10px!important;}
+  body.command-mode .half .svg-icon,
+  html:fullscreen body.command-mode .half .svg-icon,
+  body.command-mode:fullscreen .half .svg-icon{width:86px!important;height:86px!important;margin-bottom:8px!important;}
+  body.command-mode .flow-card h2,
+  html:fullscreen body.command-mode .flow-card h2,
+  body.command-mode:fullscreen .flow-card h2{font-size:20px!important;margin-bottom:10px!important;}
+  body.command-mode .big-number,
+  html:fullscreen body.command-mode .big-number,
+  body.command-mode:fullscreen .big-number{font-size:42px!important;}
+  body.command-mode .unit,
+  html:fullscreen body.command-mode .unit,
+  body.command-mode:fullscreen .unit{font-size:18px!important;margin-top:5px!important;}
+  body.command-mode .wasp .wasp-lines,
+  html:fullscreen body.command-mode .wasp .wasp-lines,
+  body.command-mode:fullscreen .wasp .wasp-lines{
+    position:absolute!important;
+    left:18px!important;right:18px!important;bottom:10px!important;
+    width:auto!important;max-width:none!important;margin:0!important;
+    padding:5px 10px!important;background:#fff!important;z-index:5!important;
+  }
+  body.command-mode .wasp .wasp-lines div,
+  html:fullscreen body.command-mode .wasp .wasp-lines div,
+  body.command-mode:fullscreen .wasp .wasp-lines div{font-size:13px!important;padding:3px 2px!important;}
+  body.command-mode .balance-box,
+  html:fullscreen body.command-mode .balance-box,
+  body.command-mode:fullscreen .balance-box{
+    min-height:110px!important;height:auto!important;font-size:18px!important;line-height:1.3!important;padding:0 12px!important;
+  }
+  body.command-mode .command-grid,
+  html:fullscreen body.command-mode .command-grid,
+  body.command-mode:fullscreen .command-grid,
+  body.command-mode .alert-strip,
+  html:fullscreen body.command-mode .alert-strip,
+  body.command-mode:fullscreen .alert-strip,
+  body.command-mode .command-footer,
+  html:fullscreen body.command-mode .command-footer,
+  body.command-mode:fullscreen .command-footer{
+    width:min(1626px,96vw)!important;
+    max-width:none!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  body.command-mode .alert-strip,
+  html:fullscreen body.command-mode .alert-strip,
+  body.command-mode:fullscreen .alert-strip{
+    grid-template-columns:160px repeat(5,1fr)!important;
+  }
+}
+
+</style>
+
+<!-- MWM Logic Note:
+LIS 已簽收 = 已開始處理(MSS + WASP) + 待上機。
+本版示範數值：LIS 1,245 = MSS 236 + WASP 989 + 待上機 20。
+因此 MSS + WASP 不再等於 LIS；待上機代表已簽收但尚未經 MSS/WASP 處理。
+上機完成率 = 已開始處理 1,225 / LIS 已簽收 1,245 = 98.4%。
+-->
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M25 6h14v7l-5 7v10l16 22a5 5 0 0 1-4 8H18a5 5 0 0 1-4-8l16-22V20l-5-7z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M22 45h20M27 52h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="40" r="2"/><circle cx="37" cy="36" r="2"/></svg>
+      </div>
+      <div>
+        <div class="brand-line"><strong>MWM</strong><span>Microbiology Workflow Monitor</span></div>
+        <div class="brand-sub">Workflow Monitoring Platform · v0.6.28 Layout Sync</div>
+      </div>
+    </div>
+
+    <nav class="mode-switch" aria-label="View mode">
+      <button id="cmdBtn" class="active" type="button">▦ 圖示版</button>
+      <button id="detailBtn" type="button">☰ 詳細版</button>
+      <button id="fullBtn" type="button">⛶ 全螢幕</button>
+    </nav>
+
+    <div class="meta">
+      <div><span id="dateText">2026-06-30（二）</span>　<span id="clock">--:--:--</span></div>
+      <div><span class="online-dot"></span> 系統連線正常　<span class="gear">⚙</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="commandView" class="view active-view">
+      <div class="command-shell">
+        <!-- KPI definitions for developers / future backend mapping:
+          1) 上機完成率（當日） = 已簽收檢體中，已完成接種並進入培養作業之比例。
+          2) 待上機件數 = 已完成簽收，但尚未經 MSS 或 WASP 進行後續接種作業的 SID/MID 件數。
+          3) 延遲上機（≥30 分鐘）件數 = 待上機件數的子集合；自簽收時間起算，≥30 分鐘仍未被 MSS 或 WASP 處理。
+          4) 影像延遲 = 生成影像時間 T ≥ 原預定拍照時間 + 2 小時。
+          5) 判讀逾時 = 影像生成後 ≥ 1 個班別時間（通常 8 小時）仍未進行判讀。
+          6) 需介入案件 = 目前需要人工介入的 unique SID/MID，正式版應依 WorkflowAlert Active 狀態去重計算。
+        -->
+
+        <section class="workflow-row centered" aria-label="Workflow overview">
+          <article class="flow-card rate card-tall clickable" data-focus="onboardRate" role="button" tabindex="0" onclick="openDetailSection('onboardRate')">
+            <span class="status-dot ok"></span>
+            <div class="health-ring big-rate"><span>98.4%</span></div>
+            <h2>上機完成率</h2>
+            <strong class="big-number">1,225</strong>
+            <span class="unit">/ 1,245 件</span>
+          </article>
+          <article class="flow-card lis card-tall clickable" data-focus="lis" role="button" tabindex="0" onclick="openDetailSection('lis')">
+            <span class="status-dot ok"></span>
+            <div class="svg-icon icon-blue"> 
+              <svg viewBox="0 0 80 80" role="img" aria-label="LIS document icon"><circle cx="40" cy="40" r="35" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><path d="M26 18h20l10 10v34H26z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M46 18v12h12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 38h18M32 48h18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="54" cy="58" r="10" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M49 58l4 4 8-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>LIS 已簽收</h2>
+            <strong class="big-number">1,245</strong>
+            <span class="unit">件</span>
+          </article>
+          <div class="arrow">➜</div>
+
+          <section class="split-card clickable" data-focus="routing" role="button" tabindex="0" onclick="openDetailSection('routing')">
+            <div class="split-top">
+              <article class="flow-card mss half clickable" data-focus="mss" role="button" tabindex="0" onclick="event.stopPropagation(); openDetailSection('mss')">
+                <span class="status-dot ok"></span>
+                <div class="svg-icon icon-green"><svg viewBox="0 0 80 80" role="img" aria-label="manual workflow icon"><circle cx="40" cy="40" r="35" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><path d="M25 42V30a5 5 0 0 1 10 0v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M35 40V24a5 5 0 0 1 10 0v18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M45 42V27a5 5 0 0 1 10 0v19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M55 46V34a5 5 0 0 1 10 0v18c0 14-8 22-22 22-10 0-17-5-21-14l-6-14a5 5 0 0 1 9-4l5 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <h2>MSS 手工流程</h2>
+                <strong class="big-number">236</strong><span class="unit">件</span>
+              </article>
+              <article class="flow-card wasp half clickable" data-focus="wasp" role="button" tabindex="0" onclick="event.stopPropagation(); openDetailSection('wasp')">
+                <span class="status-dot ok"></span>
+                <div class="svg-icon icon-purple"><svg viewBox="0 0 80 80" role="img" aria-label="WASP equipment outline icon"><circle cx="40" cy="40" r="35" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><path d="M14 50h18v12H14zM32 40h18v22H32zM50 30h16v32H50z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M21 50V38h11M41 40V25h23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 62v6M42 62v6M60 62v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+                <h2>WASP 自動流程</h2>
+                <strong class="big-number">989</strong><span class="unit">件</span>
+                <div class="mini-list wasp-lines"><div><span>WASP1</span><b>520 件</b></div><div><span>WASP2</span><b>469 件</b></div></div>
+              </article>
+            </div>
+            <div class="balance-box">MSS + WASP = 1,225；待上機 20 <span class="check">✓</span></div>
+          </section>
+          <div class="arrow">➜</div>
+
+          <article class="flow-card culture card-tall clickable" data-focus="culture" role="button" tabindex="0" onclick="openDetailSection('culture')">
+            <span class="status-dot warn"></span>
+            <div class="svg-icon icon-orange"><svg viewBox="0 0 80 80" role="img" aria-label="WASPLab incubator icon"><circle cx="40" cy="40" r="35" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><rect x="22" y="15" width="36" height="50" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M40 15v50M28 27h8M28 38h8M28 49h8M44 27h8M44 38h8M44 49h8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M30 65v5M50 65v5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+            <h2>培養管理</h2>
+            <strong class="big-number">1,300</strong><span class="unit">片</span>
+            <div class="mini-list"><div><span>WL1</span><b>680 片</b></div><div><span>WL2</span><b>620 片</b></div></div>
+          </article>
+          <div class="arrow">➜</div>
+
+          <article class="flow-card review card-tall clickable" data-focus="review" role="button" tabindex="0" onclick="openDetailSection('review')">
+            <span class="status-dot warn"></span>
+            <div class="svg-icon icon-cyan"><svg viewBox="0 0 80 80" role="img" aria-label="review microscope icon"><circle cx="40" cy="40" r="35" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><path d="M43 18l12 7-7 13-12-7z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M38 31l-9 18M30 50c7 8 18 9 27 5M22 65h38M32 65l8-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M48 55l8 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+            <h2>待判讀</h2>
+            <strong class="big-number">128</strong><span class="unit">件</span>
+          </article>
+          <div class="arrow">➜</div>
+
+          <article class="flow-card done card-tall clickable" data-focus="done" role="button" tabindex="0" onclick="openDetailSection('done')">
+            <span class="status-dot ok"></span>
+            <div class="svg-icon icon-done"><svg viewBox="0 0 80 80" role="img" aria-label="completion report icon"><circle cx="40" cy="40" r="35" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/><rect x="24" y="18" width="32" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 42l7 7 14-20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h2>檢驗完成</h2>
+            <strong class="big-number">945</strong><span class="unit">件</span>
+            <div class="mini-list complete"><div><span>今日完成</span><b>945 件</b></div><div><span>較昨日</span><b class="up">+105 件 ↗</b></div></div>
+          </article>
+        </section>
+
+        <section class="command-grid" aria-label="Workflow intelligence">
+          <article class="command-panel priority">
+            <h3>立即處理優先序</h3>
+            <ol>
+              <!-- Alert definitions are kept in comments, not displayed on UI.
+                   影像延遲 = 生成影像時間 T >= 原預定拍照時間 + 2 小時。
+                   判讀逾時 = 影像生成後 >= 1 個班別時間（通常 8 小時）仍未進行判讀。 -->
+              <li><b>延遲上機（≥30 分鐘）</b><span>8 件</span></li>
+              <li><b>影像延遲</b><span>8 件</span></li>
+              <li><b>判讀逾時</b><span>5 件</span></li>
+            </ol>
+          </article>
+          <article class="command-panel capacity">
+            <h3 id="locationTitle">今日進片量</h3>
+            <div class="load-row"><span>WL1</span><div><i style="width:85%"></i></div><b>680 片</b></div>
+            <div class="load-row"><span>WL2</span><div><i style="width:78%"></i></div><b>620 片</b></div>
+            <div class="load-total"><span>總片數</span><b>1,300 片</b></div>
+          </article>
+          <article class="command-panel tat">
+            <h3>TAT 風險</h3>
+            <div class="tat-num">20 <span>件</span></div>
+            <p>需要在 2 小時內確認，避免流程延遲擴大。</p>
+          </article>
+          <article class="command-panel shift">
+            <h3>班別摘要</h3>
+            <div class="shift-row"><span>白班新增</span><b>+428</b></div>
+            <div class="shift-row"><span>完成率</span><b>75.9%</b></div>
+            <div class="shift-row"><span>延遲上機</span><b>8 件</b></div>
+          </article>
+        </section>
+
+        <section class="alert-strip compact-alerts" aria-label="Alert overview">
+          <div class="alert-title">Workflow Alerts</div>
+          <div class="alert-item amber clickable" data-focus="pending" role="button" tabindex="0" onclick="openDetailSection('pending')"><svg viewBox="0 0 36 36"><path d="M6 12l12-6 12 6-12 6zM6 12v14l12 6 12-6V12M18 18v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>待上機</span><b>20 件</b></div>
+          <div class="alert-item blue clickable" data-focus="delayed" role="button" tabindex="0" onclick="openDetailSection('delayed')"><svg viewBox="0 0 36 36"><path d="M8 18h20M18 8v20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="18" r="13" fill="none" stroke="currentColor" stroke-width="2.3"/></svg><span>延遲上機（≥30 分鐘）</span><b>8 件</b></div>
+          <div class="alert-item orange clickable" data-focus="imageDelay" role="button" tabindex="0" onclick="openDetailSection('imageDelay')"><svg viewBox="0 0 36 36"><rect x="10" y="5" width="16" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M18 5v26M13 13h3M20 13h3M13 21h3M20 21h3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>影像延遲</span><b>8 件</b></div>
+          <div class="alert-item cyan clickable" data-focus="reviewOverdue" role="button" tabindex="0" onclick="openDetailSection('reviewOverdue')"><svg viewBox="0 0 36 36"><path d="M14 8c-4 0-7 3-7 7 0 2 1 4 3 5-1 5 3 8 7 7M22 8c4 0 7 3 7 7 0 2-1 4-3 5 1 5-3 8-7 7M18 8v20M13 15h5M18 20h5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>判讀逾時</span><b>5 件</b></div>
+          <div class="alert-item red clickable" data-focus="alerts" role="button" tabindex="0" onclick="openDetailSection('alerts')"><svg viewBox="0 0 36 36"><path d="M18 5l15 27H3z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 14v8M18 27h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>需介入案件</span><b>21 件</b></div>
+        </section>
+        <footer class="command-footer"><span>※ 圖示版每 1 分鐘自動更新</span><span>資料來源：LIS / MSS / WASP / WASPLab</span></footer>
+      </div>
+    </section>
+
+    <section id="detailView" class="view">
+      <div class="detail-layout">
+        <aside class="sidebar">
+          <button class="side-active" data-nav="overview" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M6 18L18 8l12 10v12H9V18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M15 30v-8h6v8" fill="none" stroke="currentColor" stroke-width="2.3"/></svg><span>即時總覽</span></button>
+          <button data-nav="pending" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M6 12l12-6 12 6-12 6zM6 12v14l12 6 12-6V12M18 18v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>待上機</span></button>
+          <button data-nav="delayed" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M8 18h20M18 8v20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="18" r="13" fill="none" stroke="currentColor" stroke-width="2.3"/></svg><span>延遲上機</span></button>
+          <button data-nav="mss" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M10 20V12a3 3 0 0 1 6 0v8M16 20V9a3 3 0 0 1 6 0v12M22 20V12a3 3 0 0 1 6 0v12c0 7-5 11-11 11-4 0-8-2-10-6l-3-7a3 3 0 0 1 5-2l3 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MSS 手工流程</span></button>
+          <button data-nav="wasp" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M7 22h8v7H7zM15 17h8v12h-8zM23 11h7v18h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 22v-6h4M19 17V9h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>WASP 自動流程</span></button>
+          <button data-nav="imageDelay" type="button"><svg class="side-ico" viewBox="0 0 36 36"><rect x="10" y="5" width="16" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M18 5v26M13 13h3M20 13h3M13 21h3M20 21h3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>影像延遲</span></button>
+          <button data-nav="review" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M20 7l6 4-4 8-6-4zM16 15l-6 12M11 27c5 5 12 6 18 3M8 32h22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>待判讀</span></button>
+          <button data-nav="reviewOverdue" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M18 7c-5 0-8 3-8 7 0 2 .7 3.5 2 5-2 1.4-3 3.4-3 6 0 4 3 7 7 7h4c4 0 7-3 7-7 0-2.6-1-4.6-3-6 1.3-1.5 2-3 2-5 0-4-3-7-8-7z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 10v20M12 18h12M13 25h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>判讀逾時</span></button>
+          <button data-nav="done" type="button"><svg class="side-ico" viewBox="0 0 36 36"><rect x="10" y="6" width="16" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M14 19l4 4 8-11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>檢驗完成</span></button>
+          <button data-nav="search" type="button"><svg class="side-ico" viewBox="0 0 36 36"><circle cx="15" cy="15" r="8" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M21 21l8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>檢體查詢 / Plate 追蹤</span></button>
+          <button data-nav="culture" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M18 5l13 13-13 13L5 18z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>今日進片量</span></button>
+          <button data-nav="alerts" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M18 5l15 27H3z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 14v8M18 27h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>需介入案件</span><em>21</em></button>
+          <button data-nav="reports" type="button"><svg class="side-ico" viewBox="0 0 36 36"><path d="M8 28V12M18 28V8M28 28V16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 30h24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>報表統計</span></button>
+          <button data-nav="settings" type="button"><svg class="side-ico" viewBox="0 0 36 36"><circle cx="18" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 5v5M18 26v5M5 18h5M26 18h5M8.8 8.8l3.6 3.6M23.6 23.6l3.6 3.6M27.2 8.8l-3.6 3.6M12.4 23.6l-3.6 3.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>系統設定</span></button>
+          <div class="side-status"><span class="online-dot"></span> 系統連線正常<br><small>最後更新 <span id="sideClock">--:--:--</span></small></div>
+        </aside>
+
+        <section class="dashboard">
+          <div class="dash-head">
+            <div><h1 id="detailTitle">Microbiology Workflow Monitor</h1><p id="detailSubtitle">檢體與 Plate 流程追蹤、今日進片量與需介入案件監控</p></div>
+            <div class="date-control"><button id="exportBtn" type="button">資料匯出</button></div>
+          </div>
+
+          <div class="top-grid">
+            <section class="quick-search">
+              <h3>快速檢體查詢</h3>
+              <div><input id="sidInput" placeholder="輸入 SID / MID 查詢" /><button id="searchBtn" type="button">查詢</button></div>
+              <small>僅支援 SID / MID 查詢；可輸入後按查詢或 Enter。</small>
+            </section>
+            <section class="metric-row">
+              <div class="metric-click" data-focus="lis" role="button" tabindex="0"><span>LIS 已簽收</span><b>1,245</b><small>來源：LIS</small></div>
+              <div class="metric-click" data-focus="mss" role="button" tabindex="0"><span>MSS 手工流程</span><b>236</b><small>18.96%</small></div>
+              <div class="metric-click" data-focus="wasp" role="button" tabindex="0"><span>WASP 自動流程</span><b>989</b><small>79.44%</small></div>
+              <div class="metric-click" data-focus="onboardRate" role="button" tabindex="0"><span>上機完成率</span><b>98.4%</b><small class="ok-text">當日</small></div>
+            </section>
+          </div>
+
+          <div class="dash-grid">
+            <section class="panel table-panel">
+              <h3 id="tableTitle">檢體 / Plate 追蹤清單</h3>
+              <table>
+                <thead><tr id="trackingHead"><th>SID</th><th>檢體</th><th>流程</th><th>Plate</th><th>位置</th><th>狀態</th><th>最後更新</th></tr></thead>
+                <tbody id="trackingRows">
+                  <tr><td>26063000123</td><td>Urine</td><td>WASP</td><td>BAP / CHO / MAC</td><td>WL2</td><td><span class="pill green">培養中</span></td><td>10:28:31</td></tr>
+                  <tr><td>26063000124</td><td>Sputum</td><td>MSS</td><td>BAP / CHO</td><td>WL1</td><td><span class="pill amber">培養中</span></td><td>10:27:58</td></tr>
+                  <tr><td>26063000125</td><td>Blood</td><td>WASP</td><td>BAP / ANA</td><td>WL1</td><td><span class="pill cyan">待判讀</span></td><td>10:26:44</td></tr>
+                  <tr><td>26063000126</td><td>Wound</td><td>MSS</td><td>BAP / CHO</td><td>WL2</td><td><span class="pill red">逾時</span></td><td>10:25:19</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="searchResult" class="panel result-panel">
+              <h3>檢體狀態查詢結果 <span>待查詢</span></h3>
+              <p class="empty-state">請輸入 SID / MID 或點選左側流程卡片。</p>
+            </section>
+
+            <section class="panel location-panel">
+              <h3 id="locationTitle">今日進片量</h3>
+              <div class="load-row"><span>WL1</span><div><i style="width:85%"></i></div><b>680 片</b></div>
+              <div class="load-row"><span>WL2</span><div><i style="width:78%"></i></div><b>620 片</b></div>
+              <div class="load-total"><span>總計</span><b>1,300 片</b></div>
+            </section>
+
+            <section class="panel event-panel">
+              <h3 id="eventTitle">即時事件紀錄</h3>
+              <ol id="eventRows" class="timeline">
+                <li class="done">10:30:12　進入 WL2（SID:26063000128）</li>
+                <li class="done">10:30:05　WASP 上機（SID:26063000129）</li>
+                <li class="active">10:29:58　AI 判讀完成（SID:26063000130）</li>
+                <li>10:29:42　人工確認中（SID:26063000131）</li>
+                <li>10:28:31　LIS 簽收（SID:26063000132）</li>
+              </ol>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+const cmdBtn = document.getElementById('cmdBtn');
+const detailBtn = document.getElementById('detailBtn');
+const fullBtn = document.getElementById('fullBtn');
+const commandView = document.getElementById('commandView');
+const detailView = document.getElementById('detailView');
+const clock = document.getElementById('clock');
+const dateText = document.getElementById('dateText');
+const sideClock = document.getElementById('sideClock');
+const exportBtn = document.getElementById('exportBtn');
+let currentDetailKey = 'overview';
+
+const baseRows = [
+  ['26063000123','Urine','WASP','BAP / CHO / MAC','WL2','培養中','green','10:28:31'],
+  ['26063000124','Sputum','MSS','BAP / CHO','WL1','培養中','amber','10:27:58'],
+  ['26063000125','Blood','WASP','BAP / ANA','WL1','待判讀','cyan','10:26:44'],
+  ['26063000126','Wound','MSS','BAP / CHO','WL2','逾時','red','10:25:19']
+];
+
+const wlRows = {
+  WL1: [
+    ['26070100123','Urine','WASP','07-01 13:30','07-01 13:32','自動','green','已上機'],
+    ['26070100124','Sputum','MSS','07-01 13:35','07-01 13:36','手動','green','已上機'],
+    ['26070100125','Blood','WASP','07-01 13:40','07-01 13:41','自動','green','已上機'],
+    ['26070100126','Wound','MSS','07-01 13:45','-','-','amber','待上機'],
+    ['26070100127','Urine','WASP','07-01 13:50','-','-','amber','待上機'],
+    ['26070100128','Sputum','MSS','07-01 13:55','-','-','amber','待上機'],
+    ['26070100129','Blood','WASP','07-01 14:00','-','-','amber','待上機'],
+    ['26070100130','Urine','MSS','07-01 14:05','-','-','amber','待上機']
+  ],
+  WL2: [
+    ['26070100201','Urine','WASP','07-01 13:20','07-01 13:22','自動','green','已上機'],
+    ['26070100202','Blood','WASP','07-01 13:25','07-01 13:27','自動','green','已上機'],
+    ['26070100203','Sputum','MSS','07-01 13:28','07-01 13:30','手動','green','已上機'],
+    ['26070100204','Urine','WASP','07-01 13:32','-','-','amber','待上機'],
+    ['26070100205','Wound','MSS','07-01 13:36','-','-','amber','待上機'],
+    ['26070100206','Blood','WASP','07-01 13:40','-','-','amber','待上機']
+  ]
+};
+
+
+const specimenDB = {
+  '26063000123': {sid:'26063000123', specimen:'Urine', flow:'WASP', plate:'BAP / CHO / MAC', location:'WL2', status:'培養中', color:'green', updated:'10:28:31', wait:'4 小時 32 分鐘', timeline:[['done','08:31　LIS 簽收'],['done','08:34　WASP 上機'],['done','08:36　接種完成'],['active','08:38　進入 WL2'],['','13:00　T0 Image（預計）'],['','21:00　T1 Image（預計）'],['','明日 09:00　T2 Image（預計）']]},
+  '26063000124': {sid:'26063000124', specimen:'Sputum', flow:'MSS', plate:'BAP / CHO', location:'WL1', status:'培養中', color:'amber', updated:'10:27:58', wait:'3 小時 58 分鐘', timeline:[['done','08:30　LIS 簽收'],['done','08:35　MSS 手工流程'],['done','08:41　接種完成'],['active','08:45　進入 WL1']]},
+  '26063000125': {sid:'26063000125', specimen:'Blood', flow:'WASP', plate:'BAP / ANA', location:'WL1', status:'待判讀', color:'cyan', updated:'10:26:44', wait:'待判讀', timeline:[['done','08:20　LIS 簽收'],['done','08:24　WASP 上機'],['done','10:26　影像產生'],['active','10:29　等待判讀']]},
+  '26063000126': {sid:'26063000126', specimen:'Wound', flow:'MSS', plate:'BAP / CHO', location:'WL2', status:'逾時', color:'red', updated:'10:25:19', wait:'逾時', timeline:[['done','08:10　LIS 簽收'],['done','08:18　MSS 接種'],['active','10:25　流程逾時提醒']]},
+  '26070100101': {sid:'26070100101', specimen:'Blood', flow:'WASP', plate:'BAP / ANA', location:'-', status:'延遲上機', color:'red', updated:'1小時52分', wait:'1 小時 52 分', intervention:true, timeline:[['done','08:48　LIS 簽收'],['active','10:40　延遲上機警示'],['','尚未進入 MSS / WASP']]},
+  '26070100102': {sid:'26070100102', specimen:'Urine', flow:'MSS', plate:'BAP / CHO', location:'WL1', status:'影像延遲', color:'red', updated:'2小時10分', wait:'2 小時 10 分', intervention:true, timeline:[['done','08:02　LIS 簽收'],['done','08:20　MSS 接種'],['active','10:10　影像延遲警示']]},
+  '26070100103': {sid:'26070100103', specimen:'Sputum', flow:'WASP', plate:'BAP / CHO', location:'WL2', status:'判讀逾時', color:'red', updated:'8小時15分', wait:'8 小時 15 分', intervention:true, timeline:[['done','00:30　影像產生'],['active','08:45　判讀逾時警示']]},
+  '26070100104': {sid:'26070100104', specimen:'Wound', flow:'WASP', plate:'BAP / CHO', location:'-', status:'延遲上機', color:'red', updated:'1小時22分', wait:'1 小時 22 分', intervention:true, timeline:[['done','09:18　LIS 簽收'],['active','10:40　延遲上機警示']]}
+};
+
+function makeAlertRows(){
+  const seed = [
+    ['26070100101','Blood','WASP','BAP / ANA','-','延遲上機','red','1小時52分'],
+    ['26070100102','Urine','MSS','BAP / CHO','WL1','影像延遲','red','2小時10分'],
+    ['26070100103','Sputum','WASP','BAP / CHO','WL2','判讀逾時','red','8小時15分'],
+    ['26070100104','Wound','WASP','BAP / CHO','-','延遲上機','red','1小時22分']
+  ];
+  const types = [
+    ['延遲上機','red','Blood','WASP','BAP / ANA','-','1小時18分'],
+    ['延遲上機','red','Urine','MSS','BAP / CHO','-','1小時05分'],
+    ['延遲上機','red','Sputum','WASP','BAP / CHO','-','58分'],
+    ['延遲上機','red','Wound','MSS','BAP / CHO','-','45分'],
+    ['影像延遲','red','Urine','WASP','BAP / CHO','WL1','T+2小時08分'],
+    ['影像延遲','red','Blood','WASP','BAP / ANA','WL2','T+2小時03分'],
+    ['影像延遲','red','Sputum','MSS','BAP / CHO','WL1','T+2小時01分'],
+    ['影像延遲','red','Wound','MSS','BAP / CHO','WL2','T+2小時00分'],
+    ['判讀逾時','red','Blood','WASP','BAP / ANA','WL1','8小時12分'],
+    ['判讀逾時','red','Urine','MSS','BAP / CHO','WL2','8小時06分'],
+    ['判讀逾時','red','Sputum','WASP','BAP / CHO','WL2','8小時02分'],
+    ['待上機','amber','Urine','待上機','-','-','38分'],
+    ['待上機','amber','Sputum','待上機','-','-','33分'],
+    ['待上機','amber','Blood','待上機','-','-','28分'],
+    ['待上機','amber','Wound','待上機','-','-','25分'],
+    ['待上機','amber','Urine','待上機','-','-','22分'],
+    ['待上機','amber','Sputum','待上機','-','-','18分'],
+    ['待上機','amber','Blood','待上機','-','-','15分']
+  ];
+  const rows = seed.slice();
+  types.forEach((t, i) => rows.push([`26070100${105+i}`.padEnd(11,'0').slice(0,11), t[2], t[3], t[4], t[5], t[0], t[1], t[6]]));
+  return rows.slice(0,21);
+}
+
+
+
+// v0.6.20: make every row in the 21 active-intervention list searchable by SID/MID.
+// This keeps 檢體查詢 / Plate 追蹤 consistent with 需介入案件清單.
+function registerInterventionRecords(){
+  makeAlertRows().forEach((r) => {
+    const [sid, specimen, flow, plate, location, status, color, updated] = r;
+    if (!specimenDB[sid]) {
+      const isDelayed = status === '延遲上機' || status === '待上機';
+      const timeText = isDelayed ? (updated || '待確認') : (updated || '需確認');
+      specimenDB[sid] = {
+        sid, specimen, flow, plate, location, status, color, updated,
+        wait: timeText,
+        intervention: true,
+        timeline: isDelayed
+          ? [['done','08:48　LIS 簽收'],['risk',`目前狀態　${status}`],['', flow === '待上機' ? '尚未進入 MSS / WASP' : '需確認後續流程']]
+          : [['done','08:48　LIS 簽收'],['done', flow === '待上機' ? '等待上機' : `${flow} 流程`],['risk',`目前狀態　${status}`]]
+      };
+    }
+  });
+}
+registerInterventionRecords();
+
+const viewContent = {
+  overview: {
+    nav: 'overview',
+    title: 'Microbiology Workflow Monitor',
+    subtitle: '檢體與 Plate 流程追蹤、今日進片量與需介入案件監控',
+    tableTitle: '檢體 / Plate 追蹤清單',
+    rows: baseRows,
+    result: `<h3>檢體狀態查詢結果 <span>待查詢</span></h3><p class="empty-state">請輸入 SID / MID 或點選左側流程卡片。</p>`,
+    locationTitle: '今日進片量',
+    events: [
+      ['done','10:30:12　進入 WL2（SID:26063000128）'],
+      ['done','10:30:05　WASP 上機（SID:26063000129）'],
+      ['active','10:29:58　AI 判讀完成（SID:26063000130）'],
+      ['','10:29:42　人工確認中（SID:26063000131）'],
+      ['','10:28:31　LIS 簽收（SID:26063000132）']
+    ]
+  },
+  lis: {
+    nav: 'overview', layout:'single', title: 'LIS 已簽收', subtitle: '當日已由 LIS 完成簽收之檢體總覽。', tableTitle: 'LIS 已簽收清單',
+    rows: [
+      ['26070100011','Urine','待分流','-','-','已簽收','amber','08:20:15'],
+      ['26070100012','Sputum','WASP','BAP / CHO','WL1','培養中','green','08:22:31'],
+      ['26070100013','Blood','MSS','BAP / ANA','WL2','培養中','green','08:23:50']
+    ],
+    result: `<h3>LIS 已簽收 <span>1,245 件</span></h3><p class="empty-state">顯示已由 LIS 完成簽收的 SID / MID，可追蹤是否已進入 MSS 或 WASP。</p>`,
+    locationTitle:'今日進片量', events:[['done','08:23:50　LIS 簽收（SID:26070100013）'],['done','08:22:31　LIS 簽收（SID:26070100012）'],['active','08:20:15　待分流（SID:26070100011）']]
+  },
+  mss: {
+    nav: 'mss', layout:'single', title: 'MSS 手工流程', subtitle: '需手工接種或無法全自動上機之檢體流程。', tableTitle: 'MSS 手工流程清單',
+    rows: baseRows.filter(r => r[2] === 'MSS'),
+    result: `<h3>MSS 手工流程 <span>236 件</span></h3><p class="empty-state">顯示已分流至 MSS 的檢體，供手工接種與後續 Plate 追蹤。</p>`,
+    locationTitle:'MSS 後續進片量', events:[['done','10:27:58　MSS 接種完成（SID:26063000124）'],['active','10:25:19　MSS 檢體逾時提醒（SID:26063000126）']]
+  },
+  wasp: {
+    nav: 'wasp', layout:'single', title: 'WASP 自動流程', subtitle: '可全自動上機接種之檢體流程。', tableTitle: 'WASP 自動流程清單',
+    rows: baseRows.filter(r => r[2] === 'WASP'),
+    result: `<h3>WASP 自動流程 <span>989 件</span></h3><p class="empty-state">顯示已由 WASP 處理的檢體與後續培養位置。</p>`,
+    locationTitle:'WASP 後續進片量', events:[['done','10:30:05　WASP 上機（SID:26063000129）'],['done','10:28:31　WASP 接種完成（SID:26063000123）']]
+  },
+  routing: {
+    nav: 'plate', layout:'single', title: 'MSS / WASP 分流平衡', subtitle: 'MSS + WASP 代表已開始處理件數；加上待上機應等於 LIS 已簽收件數。', tableTitle: '分流後檢體清單',
+    rows: baseRows, result: `<h3>分流平衡 <span>正常</span></h3><dl><dt>LIS</dt><dd>1,245 件</dd><dt>MSS</dt><dd>236 件</dd><dt>WASP</dt><dd>989 件</dd><dt>平衡</dt><dd>MSS + WASP = 1,225；待上機 20</dd></dl>`,
+    locationTitle:'分流後今日進片量', events:[['done','10:30:05　WASP 上機'],['done','10:27:58　MSS 接種完成'],['active','10:25:19　分流異常檢查完成']]
+  },
+  culture: {
+    nav:'culture', layout:'culture', title:'今日進片量', subtitle:'今日進片量與 WL1 / WL2 已畫完片數清單。',
+    tableTitle:'今日進片量',
+    columns:['SID','檢體','來源','預計上機時間','已上機時間','上機方式','狀態'],
+    tabs:`<div class="wl-tabs"><button class="active" type="button" data-wl="WL1">WL1（680 片）</button><button type="button" data-wl="WL2">WL2（620 片）</button></div>`,
+    rows: wlRows.WL1,
+    result:``,
+    locationTitle:'', events:[]
+  },
+  review: {
+    nav:'review', layout:'single', title:'待判讀', subtitle:'已產生影像但尚未完成判讀之檢體。', tableTitle:'待判讀清單',
+    rows: [['26063000125','Blood','WASP','BAP / ANA','WL1','待判讀','cyan','10:26:44'],['26063000130','Urine','WASP','BAP / CHO','WL2','待判讀','cyan','10:29:58']],
+    result:`<h3>待判讀 <span>128 件</span></h3><p class="empty-state">此區顯示尚未完成判讀的影像件數，影像來源可來自 T1 / T2 / T3。</p>`,
+    locationTitle:'待判讀來源位置', events:[['active','10:29:58　AI 判讀完成，等待確認（SID:26063000130）'],['','10:26:44　影像產生，等待判讀（SID:26063000125）']]
+  },
+  done: {
+    nav:'done', layout:'single', title:'檢驗完成', subtitle:'已完成檢驗與今日完成量。', tableTitle:'檢驗完成清單',
+    rows: [['26063000140','Urine','WASP','BAP / CHO','-','完成','green','10:35:01'],['26063000141','Sputum','MSS','BAP / CHO','-','完成','green','10:34:12']],
+    result:`<h3>檢驗完成 <span>945 件</span></h3><dl><dt>今日完成</dt><dd>945 件</dd><dt>較昨日</dt><dd>+105 件</dd><dt>狀態</dt><dd>已完成</dd></dl>`,
+    locationTitle:'完成前進片來源', events:[['done','10:35:01　報告完成（SID:26063000140）'],['done','10:34:12　報告完成（SID:26063000141）']]
+  },
+
+  onboardRate: {
+    nav:'overview', layout:'single', title:'上機完成率（當日）', subtitle:'已簽收檢體中，完成接種並進入培養作業之比例。', tableTitle:'已上機 / 已接種清單',
+    rows: baseRows.filter(r => r[2] === 'WASP' || r[2] === 'MSS'),
+    result:`<h3>上機完成率 <span>98.4%</span></h3><dl><dt>已簽收</dt><dd>1,245 件</dd><dt>已上機</dt><dd>1,225 件</dd><dt>待上機</dt><dd>20 件</dd><dt>狀態</dt><dd>注意</dd></dl>`,
+    locationTitle:'今日進片量', events:[['done','10:30:05　WASP 上機（SID:26063000129）'],['done','10:27:58　MSS 接種完成（SID:26063000124）']]
+  },
+  pending: {
+    nav:'pending', layout:'single', title:'待上機件數', subtitle:'已完成簽收，但尚未由 MSS 或 WASP 進行接種作業。', tableTitle:'待上機清單',
+    rows: [
+      ['26070100123','Urine','待上機','-','-','待上機','amber','38 分鐘'],
+      ['26070100124','Sputum','待上機','-','-','待上機','amber','33 分鐘'],
+      ['26070100125','Blood','待上機','-','-','待上機','amber','28 分鐘'],
+      ['26070100126','Wound','待上機','-','-','待上機','amber','25 分鐘']
+    ],
+    result:`<h3>待上機統計 <span>20 件</span></h3><dl><dt>MSS</dt><dd>12 件</dd><dt>WASP</dt><dd>8 件</dd><dt>延遲上機</dt><dd>8 件</dd><dt>準時待上機</dt><dd>12 件</dd></dl>`,
+    locationTitle:'待上機來源', events:[['active','15:18:02　待上機新增（SID:26070100123）'],['','15:12:44　等待 MSS / WASP 處理']]
+  },
+  delayed: {
+    nav:'delayed', layout:'single', title:'延遲上機（≥30 分鐘）', subtitle:'待上機的子集合；自簽收起 ≥30 分鐘仍未被 MSS 或 WASP 處理。', tableTitle:'延遲上機清單',
+    rows: [
+      ['26070100101','Blood','待上機','-','-','延遲上機','red','1小時52分'],
+      ['26070100102','Urine','待上機','-','-','延遲上機','red','1小時37分'],
+      ['26070100103','Sputum','待上機','-','-','延遲上機','red','1小時32分'],
+      ['26070100104','Wound','待上機','-','-','延遲上機','red','1小時22分']
+    ],
+    result:`<h3>延遲上機 <span>8 件</span></h3><dl><dt>最大延遲</dt><dd>1 小時 52 分</dd><dt>平均延遲</dt><dd>1 小時 08 分</dd><dt>MSS</dt><dd>4 件</dd><dt>WASP</dt><dd>4 件</dd></dl>`,
+    locationTitle:'延遲上機分布', events:[['active','15:18:02　延遲上機警示（SID:26070100101）'],['','15:12:44　延遲上機清單更新']]
+  },
+  imageDelay: {
+    nav:'imageDelay', layout:'single', title:'影像延遲', subtitle:'生成影像時間 T ≥ 原預定拍照時間 2 小時以上。', tableTitle:'影像延遲清單',
+    rows: [
+      ['26070100201','Urine','WASP','BAP / CHO','WL2','影像延遲','red','T+2小時10分'],
+      ['26070100202','Sputum','MSS','BAP / CHO','WL1','影像延遲','red','T+2小時02分']
+    ],
+    result:`<h3>影像延遲 <span>8 件</span></h3><dl><dt>WL1</dt><dd>4 片</dd><dt>WL2</dt><dd>4 片</dd><dt>最大延遲</dt><dd>2 小時 10 分</dd><dt>狀態</dt><dd>需優先確認影像</dd></dl>`,
+    locationTitle:'今日進片量', events:[['active','15:10:10　影像延遲（SID:26070100201）'],['','15:05:31　T1 Image 尚未產生']]
+  },
+  reviewOverdue: {
+    nav:'reviewOverdue', layout:'single', title:'判讀逾時', subtitle:'生成影像後 ≥ 1 個班別時間仍未完成判讀。', tableTitle:'判讀逾時清單',
+    rows: [
+      ['26070100301','Blood','WASP','BAP / ANA','WL1','判讀逾時','red','8小時15分'],
+      ['26070100302','Urine','MSS','BAP / CHO','WL2','判讀逾時','red','8小時03分']
+    ],
+    result:`<h3>判讀逾時 <span>5 件</span></h3><dl><dt>待判讀</dt><dd>128 件</dd><dt>逾時</dt><dd>5 件</dd><dt>最大等待</dt><dd>8 小時 15 分</dd><dt>狀態</dt><dd>需人工確認</dd></dl>`,
+    locationTitle:'待判讀來源', events:[['active','15:08:00　判讀逾時（SID:26070100301）'],['','14:58:22　影像生成後等待判讀']]
+  },
+  tat: {
+    nav:'alerts', layout:'single', title:'TAT 風險', subtitle:'需在 2 小時內確認，避免流程延遲擴大。', tableTitle:'TAT 風險清單',
+    rows: [['26070100401','Blood','WASP','BAP / ANA','WL1','TAT風險','amber','剩 42 分'],['26070100402','Urine','MSS','BAP / CHO','WL2','TAT風險','amber','剩 55 分']],
+    result:`<h3>TAT 風險 <span>20 件</span></h3><p class="empty-state">此區顯示即將影響流程時效的 SID / MID。</p>`,
+    locationTitle:'TAT 風險來源', events:[['active','15:05:02　TAT 風險提醒（SID:26070100401）']]
+  },
+  search: {
+    nav:'search', layout:'search', title:'檢體查詢 / Plate 追蹤', subtitle:'僅支援 SID / MID 查詢。', tableTitle:'查詢紀錄清單',
+    columns:['查詢時間','SID / MID','檢體','流程','位置','狀態','保存期限'], rows: [],
+    result:`<h3>檢體狀態查詢結果 <span>待查詢</span></h3><p class="empty-state">請輸入 SID / MID 進行查詢；右側會保留 3 天內查詢紀錄。</p>`, locationTitle:'', events:[['','請輸入 SID / MID 查詢檢體狀態。']]
+  },
+  plate: {
+    nav:'search', layout:'search', title:'檢體查詢 / Plate 追蹤', subtitle:'整併 SID / MID 查詢與 Plate 追蹤。', tableTitle:'查詢紀錄清單',
+    columns:['查詢時間','SID / MID','檢體','流程','位置','狀態','保存期限'], rows: [],
+    result:`<h3>檢體查詢 / Plate 追蹤 <span>待查詢</span></h3><p class="empty-state">請輸入 SID / MID 或點選清單檢視 Plate 狀態；右側會保留 3 天內查詢紀錄。</p>`, locationTitle:'', events:[]
+  },
+  alerts: {
+    nav:'alerts', layout:'single', title:'需介入案件', subtitle:'待上機、延遲上機、影像延遲與判讀逾時等目前需人工介入之案件。', tableTitle:'需介入案件清單',
+    rows: makeAlertRows(),
+    result:`<h3>需介入案件 <span>21 件</span></h3><dl><dt>待上機</dt><dd>20 件</dd><dt>延遲上機</dt><dd>8 件</dd><dt>影像延遲</dt><dd>8 件</dd><dt>判讀逾時</dt><dd>5 件</dd></dl>`, locationTitle:'警示相關進片量', events:[['active','15:18:02　延遲上機警示（SID:26070100101）'],['','15:12:44　影像延遲警示（SID:26070100102）']]
+  },
+  reports: {
+    nav:'reports', layout:'search', title:'報表統計', subtitle:'今日完成量、完成率與班別摘要。', tableTitle:'報表統計清單',
+    columns:['項目','數值','單位','備註','狀態','趨勢','最後更新'],
+    rows: [
+      ['白班新增','+428','件','今日新增檢體','正常','上升','15:00:00'],
+      ['完成率','75.9','%','今日完成比例','正常','持平','15:00:00'],
+      ['延遲上機','8','件','≥30分鐘','注意','下降','15:00:00'],
+      ['待判讀','128','件','未完成判讀影像','注意','持平','15:00:00']
+    ],
+    result:`<h3>報表統計 <span>圖表</span></h3>
+      <div class="chart-grid">
+        <div class="chart-card"><b>流程分布</b><div class="donut" style="--p:81"><span>WASP<br>81%</span></div><small>MSS 19% / WASP 81%</small></div>
+        <div class="chart-card"><b>今日件數</b><div class="bar-chart"><p><span>LIS</span><i style="width:100%"></i><b>1245</b></p><p><span>WASP</span><i style="width:79%"></i><b>989</b></p><p><span>MSS</span><i style="width:19%"></i><b>236</b></p><p><span>完成</span><i style="width:76%"></i><b>945</b></p></div></div>
+        <div class="chart-card full"><b>完成趨勢</b><div class="line-chart"><svg viewBox="0 0 420 110" preserveAspectRatio="none"><polyline points="10,82 80,70 150,74 220,48 290,55 360,28 410,36" fill="none" stroke="currentColor" stroke-width="4"/><g><circle cx="10" cy="82" r="4"/><circle cx="80" cy="70" r="4"/><circle cx="150" cy="74" r="4"/><circle cx="220" cy="48" r="4"/><circle cx="290" cy="55" r="4"/><circle cx="360" cy="28" r="4"/><circle cx="410" cy="36" r="4"/></g></svg></div><small>依現有展示資料產生，後續可串接真實統計。</small></div>
+      </div>`, locationTitle:'', events:[]
+  },
+  settings: {
+    nav:'settings', layout:'single', title:'系統設定', subtitle:'MWM 參數、帳號權限、SLA、Protocol 與警示規則設定。', tableTitle:'系統設定項目',
+    columns:['代碼','類別','項目','設定值','狀態','權限','最後更新'],
+    rows: [
+      ['SLA-001','Workflow SLA','待上機逾時','30 分鐘','啟用','Admin','2026-07-01'],
+      ['SLA-002','Workflow SLA','影像延遲','T + 2 小時','啟用','Admin','2026-07-01'],
+      ['SLA-003','Workflow SLA','判讀逾時','1 個班別 / 8 小時','啟用','Admin','2026-07-01'],
+      ['AUTH-001','帳號權限','Supervisor','檢視 / 匯出 / 設定','啟用','Admin','2026-07-01'],
+      ['MAP-001','Protocol Map','000PP702 + 01','BP/Orient','啟用','Engineer','2026-07-01']
+    ],
+    result:`<h3>系統設定 <span>MWM</span></h3><p class="empty-state">此頁保留作為 MWM 參數、帳號權限、SLA、Alert Threshold 與 Protocol Plate Map 設定。</p>`, locationTitle:'', events:[]
+  }
+};
+
+function switchView(view){
+  const isCommand = view === 'command';
+  commandView.classList.toggle('active-view', isCommand);
+  detailView.classList.toggle('active-view', !isCommand);
+  cmdBtn.classList.toggle('active', isCommand);
+  detailBtn.classList.toggle('active', !isCommand);
+  document.body.classList.toggle('command-mode', isCommand);
+  document.body.classList.toggle('detail-mode', !isCommand);
+}
+
+function setActiveNav(nav){
+  document.querySelectorAll('.sidebar button[data-nav]').forEach(btn => {
+    btn.classList.toggle('side-active', btn.dataset.nav === nav);
+  });
+}
+
+function renderRows(rows){
+  return rows.map(r => {
+    if (r.length === 8 && ['green','amber','cyan','red'].includes(r[6])) {
+      return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="pill ${r[6]}">${r[5]}</span></td><td>${r[7]}</td></tr>`;
+    }
+    return `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`;
+  }).join('');
+}
+function renderHeader(columns){
+  const cols = columns || ['SID','檢體','流程','Plate','位置','狀態','最後更新'];
+  return cols.map(c => `<th>${c}</th>`).join('');
+}
+function applyDetailLayout(layout){
+  const grid = document.querySelector('.dash-grid');
+  grid.classList.remove('overview-layout','single-layout','culture-layout','search-layout');
+  grid.classList.add((layout || 'overview') + '-layout');
+  const focused = !!(layout && layout !== 'overview');
+  document.body.classList.toggle('detail-focused', focused);
+  document.body.classList.toggle('detail-overview', !focused);
+  document.body.classList.toggle('detail-search', layout === 'search');
+}
+
+function renderEvents(events){
+  return events.map(e => `<li class="${e[0]}">${e[1]}</li>`).join('');
+}
+
+
+const QUERY_HISTORY_KEY = 'MWM_QUERY_HISTORY_V1';
+const QUERY_HISTORY_DAYS = 3;
+function getQueryHistory(){
+  const cutoff = Date.now() - QUERY_HISTORY_DAYS * 24 * 60 * 60 * 1000;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(QUERY_HISTORY_KEY) || '[]'); } catch(e) { list = []; }
+  list = list.filter(item => item && item.ts && item.ts >= cutoff);
+  try { localStorage.setItem(QUERY_HISTORY_KEY, JSON.stringify(list)); } catch(e) {}
+  return list;
+}
+function addQueryHistory(sid){
+  const now = Date.now();
+  const record = specimenDB[sid] || {sid, specimen:'查無資料', flow:'-', location:'-', status:'未找到'};
+  const list = getQueryHistory().filter(item => item.sid !== sid);
+  list.unshift({
+    sid, ts: now,
+    specimen: record.specimen || '—',
+    flow: record.flow || '—',
+    location: record.location || '—',
+    status: record.status || '—'
+  });
+  try { localStorage.setItem(QUERY_HISTORY_KEY, JSON.stringify(list.slice(0,30))); } catch(e) {}
+}
+function getQueryHistoryRows(){
+  const fmt = new Intl.DateTimeFormat('zh-TW', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false});
+  const rows = getQueryHistory().map(item => [
+    fmt.format(new Date(item.ts)).replace('/', '-'),
+    item.sid,
+    item.specimen || 'Urine',
+    item.flow || 'WASP',
+    item.location || 'WL2',
+    item.status || '培養中',
+    '3 天'
+  ]);
+  if (!rows.length) return [['—','尚無查詢紀錄','—','—','—','—','3 天內']];
+  return rows;
+}
+function refreshQueryHistoryTable(){
+  const data = viewContent.search;
+  document.getElementById('tableTitle').innerHTML = '查詢紀錄清單';
+  document.getElementById('trackingHead').innerHTML = renderHeader(data.columns);
+  document.getElementById('trackingRows').innerHTML = renderRows(getQueryHistoryRows());
+}
+
+function openDetailSection(key='overview'){
+  currentDetailKey = key;
+  const data = viewContent[key] || viewContent.overview;
+  if (key === 'search' || key === 'plate') data.rows = getQueryHistoryRows();
+  const layout = data.layout || 'overview';
+  document.getElementById('detailTitle').textContent = data.title;
+  document.getElementById('detailSubtitle').textContent = data.subtitle;
+  document.getElementById('tableTitle').innerHTML = data.tabs ? `${data.tableTitle}${data.tabs}` : data.tableTitle;
+  document.getElementById('trackingHead').innerHTML = renderHeader(data.columns);
+  document.getElementById('trackingRows').innerHTML = renderRows(data.rows || []);
+  document.getElementById('searchResult').innerHTML = data.result || '';
+  document.getElementById('locationTitle').textContent = data.locationTitle || '';
+  document.getElementById('eventTitle').textContent = key === 'alerts' ? '警示事件紀錄' : '即時事件紀錄';
+  document.getElementById('eventRows').innerHTML = renderEvents(data.events || []);
+  applyDetailLayout(layout);
+  if (key === 'culture') attachWlTabs();
+  setActiveNav(data.nav || key);
+  switchView('detail');
+}
+
+function attachWlTabs(){
+  document.querySelectorAll('.wl-tabs button[data-wl]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.wl-tabs button[data-wl]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const rows = wlRows[btn.dataset.wl] || wlRows.WL1;
+      document.getElementById('trackingRows').innerHTML = renderRows(rows);
+    });
+  });
+}
+
+cmdBtn.addEventListener('click', () => switchView('command'));
+detailBtn.addEventListener('click', () => openDetailSection('overview'));
+fullBtn.addEventListener('click', async () => {
+  if (!document.fullscreenElement) {
+    await document.documentElement.requestFullscreen();
+    fullBtn.textContent = '⛶ 離開全螢幕';
+  } else {
+    await document.exitFullscreen();
+    fullBtn.textContent = '⛶ 全螢幕';
+  }
+});
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) fullBtn.textContent = '⛶ 全螢幕';
+});
+
+document.body.classList.add('command-mode');
+
+function tick(){
+  const now = new Date();
+  const time = now.toLocaleTimeString('zh-TW', {hour12:false});
+  clock.textContent = time;
+  if (sideClock) sideClock.textContent = time;
+  dateText.textContent = now.toLocaleDateString('zh-TW', {year:'numeric', month:'2-digit', day:'2-digit', weekday:'short'}).replace(/\//g,'-');
+}
+setInterval(tick,1000); tick();
+
+
+function renderSpecimenResult(sid, targetId='searchResult', addHistoryFlag=true){
+  const record = specimenDB[sid];
+  if (addHistoryFlag) addQueryHistory(sid);
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  if (!record) {
+    target.innerHTML = `
+      <h3>檢體狀態查詢結果 <span>查無資料</span></h3>
+      <p class="empty-state">查無此 SID / MID：${sid}<br>請確認條碼或 MID 是否輸入正確。</p>`;
+    return;
+  }
+  const timeline = (record.timeline || []).map(item => {
+    const text = String(item[1] || '');
+    const risk = /逾時|延遲|警示|提醒|未進入|尚未/.test(text);
+    const cls = risk ? 'risk' : (item[0] || '');
+    return `<li class="${cls}">${item[1]}</li>`;
+  }).join('');
+  target.innerHTML = `
+    <h3>檢體狀態查詢結果 <span class="${record.color || ''}">${record.status}</span></h3>
+    <dl>
+      <dt>SID / MID</dt><dd>${record.sid}</dd><dt>檢體種類</dt><dd>${record.specimen}</dd>
+      <dt>流程類型</dt><dd>${record.flow}</dd><dt>目前位置</dt><dd>${record.location}</dd>
+      <dt>培養基</dt><dd>${record.plate}</dd><dt>停留/等待時間</dt><dd>${record.wait || record.updated}</dd>
+    </dl>
+    <h4>檢體時間軸</h4>
+    <ol class="timeline">${timeline}</ol>`;
+}
+
+function showSpecimen(sid = '26063000123', options = {}){
+  const navigate = options.navigate !== false;
+  if (navigate) {
+    openDetailSection('search');
+    refreshQueryHistoryTable();
+  }
+  renderSpecimenResult(sid, 'searchResult', true);
+  if (!navigate && currentDetailKey === 'search') refreshQueryHistoryTable();
+}
+
+
+function exportCurrentTable(){
+  const data = viewContent[currentDetailKey] || viewContent.overview;
+  const headers = data.columns || ['SID','檢體','流程','Plate','位置','狀態','最後更新'];
+  const rows = data.rows || [];
+  const csv = [headers, ...rows.map(r => [r[0], r[1], r[2], r[3], r[4], r[5], r[7]])]
+    .map(row => row.map(cell => '"' + String(cell ?? '').replace(/"/g,'""') + '"').join(','))
+    .join('\n');
+  const blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `MWM_${currentDetailKey}_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+if (exportBtn) exportBtn.addEventListener('click', exportCurrentTable);
+
+
+function runSidSearch(){
+  const sid = document.getElementById('sidInput').value.trim() || '26063000123';
+  const ok = /^(SID|MID)?[A-Za-z0-9-]{6,24}$/.test(sid);
+  if (!ok) { alert('僅支援 SID / MID 查詢，請輸入有效代碼。'); return; }
+  // 在即時總覽頁查詢時，只更新右側「檢體狀態查詢結果」，不跳到檢體查詢 / Plate 追蹤頁。
+  if (currentDetailKey === 'overview') {
+    showSpecimen(sid, {navigate:false});
+    return;
+  }
+  showSpecimen(sid);
+}
+document.getElementById('searchBtn').addEventListener('click', runSidSearch);
+document.getElementById('sidInput').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') runSidSearch();
+});
+
+// v0.6.19: allow previous query history rows to be clicked and reloaded.
+document.getElementById('trackingRows').addEventListener('click', (event) => {
+  if (currentDetailKey !== 'search') return;
+  const tr = event.target.closest('tr');
+  if (!tr || !tr.cells || tr.cells.length < 2) return;
+  const sid = tr.cells[1].textContent.trim();
+  if (!sid || sid === '尚無查詢紀錄') return;
+  const input = document.getElementById('sidInput');
+  if (input) input.value = sid;
+  showSpecimen(sid);
+});
+
+document.addEventListener('click', (event) => {
+  const focusTarget = event.target.closest('[data-focus]');
+  if (focusTarget) {
+    event.preventDefault();
+    openDetailSection(focusTarget.dataset.focus);
+    return;
+  }
+  const navTarget = event.target.closest('.sidebar button[data-nav]');
+  if (navTarget) {
+    event.preventDefault();
+    openDetailSection(navTarget.dataset.nav === 'plate' ? 'search' : navTarget.dataset.nav);
+  }
+});
+
+window.openDetailSection = openDetailSection;
+
+document.addEventListener('keydown', (event) => {
+  const target = event.target.closest && event.target.closest('[data-focus], .sidebar button[data-nav]');
+  if (!target) return;
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    if (target.dataset.focus) openDetailSection(target.dataset.focus);
+    if (target.dataset.nav) openDetailSection(target.dataset.nav === 'plate' ? 'search' : target.dataset.nav);
+  }
+});
+
+// v0.6.14: robust mobile tap support for iOS/Android file preview and WebApp mode
+(function(){
+  function findActionTarget(el){
+    if (!el || !el.closest) return null;
+    return el.closest('[data-focus], .sidebar button[data-nav], #cmdBtn, #detailBtn, #fullBtn, .tab-btn');
+  }
+  function runAction(target, event){
+    if (!target) return false;
+    const tag = (target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || target.closest('input,textarea,select')) return false;
+    if (target.dataset && target.dataset.focus && typeof window.openDetailSection === 'function') {
+      event.preventDefault();
+      window.openDetailSection(target.dataset.focus);
+      return true;
+    }
+    if (target.classList && target.classList.contains('tab-btn')) {
+      event.preventDefault();
+      target.click();
+      return true;
+    }
+    return false;
+  }
+  document.addEventListener('touchend', function(event){
+    const target = findActionTarget(event.target);
+    runAction(target, event);
+  }, {passive:false});
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "MWM Microbiology Workflow Monitor",
+  "short_name": "MWM",
+  "start_url": "./MWM.html",
+  "display": "standalone",
+  "background_color": "#eef4fa",
+  "theme_color": "#071f3b",
+  "icons": [
+    {"src":"MWM_icon.svg","sizes":"any","type":"image/svg+xml"}
+  ]
+}
