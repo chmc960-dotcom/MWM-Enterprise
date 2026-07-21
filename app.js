@@ -566,31 +566,70 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// v0.6.14: robust mobile tap support for iOS/Android file preview and WebApp mode
+// v0.6.30: reliable mobile/PWA touch navigation for iPhone, iPad and Android.
 (function(){
+  let lastHandledAt = 0;
   function findActionTarget(el){
     if (!el || !el.closest) return null;
-    return el.closest('[data-focus], .sidebar button[data-nav], #cmdBtn, #detailBtn, #fullBtn, .tab-btn');
+    return el.closest('[data-focus], .sidebar button[data-nav], #cmdBtn, #detailBtn, #fullBtn, #searchBtn, .tab-btn');
   }
-  function runAction(target, event){
+  function activate(target, event){
     if (!target) return false;
-    const tag = (target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || target.closest('input,textarea,select')) return false;
-    if (target.dataset && target.dataset.focus && typeof window.openDetailSection === 'function') {
+    if (target.closest('input,textarea,select')) return false;
+    const now = Date.now();
+    if (now - lastHandledAt < 350) return true;
+
+    if (target.dataset && target.dataset.focus) {
       event.preventDefault();
-      window.openDetailSection(target.dataset.focus);
+      lastHandledAt = now;
+      openDetailSection(target.dataset.focus);
+      return true;
+    }
+    if (target.dataset && target.dataset.nav) {
+      event.preventDefault();
+      lastHandledAt = now;
+      openDetailSection(target.dataset.nav === 'plate' ? 'search' : target.dataset.nav);
+      return true;
+    }
+    if (target.id === 'searchBtn') {
+      event.preventDefault();
+      lastHandledAt = now;
+      runSidSearch();
+      return true;
+    }
+    if (target.id === 'cmdBtn') {
+      event.preventDefault();
+      lastHandledAt = now;
+      setView(true);
+      return true;
+    }
+    if (target.id === 'detailBtn') {
+      event.preventDefault();
+      lastHandledAt = now;
+      openDetailSection('overview');
+      return true;
+    }
+    if (target.id === 'fullBtn') {
+      // Keep the original click handler as the single source of App Mode/fullscreen behavior.
+      event.preventDefault();
+      lastHandledAt = now;
+      target.click();
       return true;
     }
     if (target.classList && target.classList.contains('tab-btn')) {
       event.preventDefault();
+      lastHandledAt = now;
       target.click();
       return true;
     }
     return false;
   }
+  document.addEventListener('pointerup', function(event){
+    if (event.pointerType === 'mouse') return;
+    activate(findActionTarget(event.target), event);
+  }, {passive:false});
   document.addEventListener('touchend', function(event){
-    const target = findActionTarget(event.target);
-    runAction(target, event);
+    activate(findActionTarget(event.target), event);
   }, {passive:false});
 })();
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mwm-v0-6-29';
+const CACHE_NAME = 'mwm-v0-6-30-touchfix';
 const ASSETS = ['./','./index.html','./MWM.html','./styles.css','./app.js','./manifest.webmanifest','./MWM_icon.svg','./MWM_icon_192.png','./MWM_icon_512.png'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))); self.clients.claim(); });

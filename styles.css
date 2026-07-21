@@ -1044,3 +1044,15 @@ body.modal-open{overflow:hidden;}
 @media (display-mode:standalone){
   body{padding-bottom:env(safe-area-inset-bottom);}
 }
+
+
+/* v0.6.30 mobile touch reliability */
+button, [data-focus], .flow-card, .split-card, .sidebar button[data-nav], .tab-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(18,102,216,.18);
+}
+@media (max-width: 768px) {
+  body.detail-mode .sidebar { pointer-events:auto !important; }
+  body.detail-mode .sidebar button { pointer-events:auto !important; position:relative; z-index:2; }
+  .quick-search, .quick-search input, .quick-search button { pointer-events:auto !important; }
+}
